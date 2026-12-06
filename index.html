@@ -309,18 +309,22 @@
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3">
             <div class="flex flex-wrap items-center justify-between gap-2.5">
            <!-- Brand & Title -->
+           <!-- Brand & Title -->
             <div class="flex items-center gap-2.5 min-w-0">
-                <div onclick="document.getElementById('logo-file-input').click()" title="Klik untuk ganti logo JNE" class="cursor-pointer group relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/90 dark:bg-slate-800/90 flex items-center justify-center shadow-sm border border-slate-200/60 dark:border-slate-700/60 overflow-hidden shrink-0">
-                    <img id="jne-header-logo" src="logo_jne.svg?v=2" alt="Logo JNE" class="w-full h-full object-contain p-1">
-                    <svg id="jne-default-svg" viewBox="0 0 120 48" class="hidden w-9 h-9 sm:w-10 sm:h-10">
-                        <rect width="120" height="48" rx="10" fill="#002F87"/>
-                        <path d="M8 36 L26 12 L34 12 L16 36 Z" fill="#ED1C24"/>
-                        <path d="M20 36 L38 12 L44 12 L26 36 Z" fill="#FFFFFF"/>
-                        <text x="46" y="33" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="23" fill="#FFFFFF" letter-spacing="1">JNE</text>
-                    </svg>
-                    <input type="file" id="logo-file-input" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/90 dark:bg-slate-800/90 flex items-center justify-center shadow-sm border border-slate-200/60 dark:border-slate-700/60 overflow-hidden shrink-0">
+                    <img src="logo_jne.svg?v=2" alt="Logo JNE" class="w-full h-full object-contain p-1">
                 </div>
 
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                        <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-theme-primary truncate">Indikator Google Review</h1>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-600/15 text-blue-700 dark:text-blue-300 border border-blue-500/25 shrink-0">
+                            <span class="hidden sm:inline">JNE KCU BANDUNG&nbsp;</span>(<span id="header-branch-count">27</span>)
+                        </span>
+                    </div>
+                    <p class="text-[10px] sm:text-[11px] text-theme-secondary mt-0.5 truncate">Monitoring Rating, Ulasan &amp; Target KPI</p>
+                </div>
+            </div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5 sm:gap-2">
                         <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-theme-primary truncate">Indikator Google Review</h1>
@@ -382,12 +386,7 @@
                             <i class="fa-solid fa-file-excel text-emerald-600 w-4 text-center"></i>
                             <span>Export Laporan Excel (.xlsx)</span>
                         </button>
-
-                        <button onclick="closeAllPopovers(); document.getElementById('logo-file-input').click();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-500/15 text-theme-primary font-semibold flex items-center gap-2.5 transition">
-                            <i class="fa-regular fa-image text-purple-500 w-4 text-center"></i>
-                            <span>Ganti Logo Header</span>
-                        </button>
-
+                        
                         <div class="md:hidden my-1 border-t border-theme-subtle pt-1.5 flex items-center justify-between px-3 py-1">
                             <span class="text-theme-secondary font-semibold">Tema Tampilan</span>
                             <div class="flex gap-1">
