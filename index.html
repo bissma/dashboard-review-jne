@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Indikator Google Review - JNE KCU Bandung</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Chart.js + Plugins -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+
+    <!-- SheetJS (XLSX) untuk Import & Export Excel -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <style>
+        :root {
+            --bg-gradient: radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.22), transparent 42%),
+                           radial-gradient(circle at 88% 12%, rgba(244, 63, 94, 0.16), transparent 40%),
+                           radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.14), transparent 45%),
+                           linear-gradient(135deg, #EEF2F7 0%, #E2E8F0 100%);
+            --glass-bg: rgba(255, 255, 255, 0.68);
+            --glass-elevated: rgba(255, 255, 255, 0.92);
+            --glass-subcard: rgba(255, 255, 255, 0.56);
+            --glass-border: rgba(255, 255, 255, 0.78);
+            --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+            --header-bg: rgba(255, 255, 255, 0.74);
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #64748B;
+            --border-subtle: rgba(15, 23, 42, 0.09);
+            --input-bg: rgba(255, 255, 255, 0.82);
+            --input-border: rgba(148, 163, 184, 0.45);
+            --pill-group-bg: rgba(15, 23, 42, 0.06);
+            --pill-active-bg: #FFFFFF;
+            --pill-active-text: #0F172A;
+            --table-header-bg: rgba(15, 23, 42, 0.88);
+            --cal-range-bg: rgba(10, 132, 255, 0.14);
+            --cal-hover-bg: rgba(15, 23, 42, 0.07);
+        }
+
+        html.dark {
+            --bg-gradient: radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.18), transparent 42%),
+                           radial-gradient(circle at 85% 20%, rgba(225, 29, 72, 0.16), transparent 40%),
+                           radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.12), transparent 45%),
+                           linear-gradient(135deg, #090D16 0%, #111827 100%);
+            --glass-bg: rgba(22, 30, 46, 0.68);
+            --glass-elevated: rgba(20, 28, 46, 0.95);
+            --glass-subcard: rgba(15, 23, 42, 0.56);
+            --glass-border: rgba(255, 255, 255, 0.13);
+            --glass-shadow: 0 10px 36px rgba(0, 0, 0, 0.44);
+            --header-bg: rgba(15, 23, 42, 0.78);
+            --text-primary: #F8FAFC;
+            --text-secondary: #CBD5E1;
+            --text-muted: #94A3B8;
+            --border-subtle: rgba(255, 255, 255, 0.10);
+            --input-bg: rgba(15, 23, 42, 0.76);
+            --input-border: rgba(255, 255, 255, 0.16);
+            --pill-group-bg: rgba(255, 255, 255, 0.08);
+            --pill-active-bg: rgba(56, 189, 248, 0.24);
+            --pill-active-text: #F8FAFC;
+            --table-header-bg: rgba(2, 6, 23, 0.85);
+            --cal-range-bg: rgba(56, 189, 248, 0.20);
+            --cal-hover-bg: rgba(255, 255, 255, 0.09);
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            transition: background 0.35s ease, color 0.25s ease;
+        }
+
+        .mac-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .mac-glass-elevated {
+            background: var(--glass-elevated);
+            backdrop-filter: blur(30px) saturate(195%);
+            -webkit-backdrop-filter: blur(30px) saturate(195%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.26);
+        }
+
+        .mac-subcard {
+            background: var(--glass-subcard);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .mac-header {
+            background: var(--header-bg);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .text-theme-primary { color: var(--text-primary); }
+        .text-theme-secondary { color: var(--text-secondary); }
+        .text-theme-muted { color: var(--text-muted); }
+        .border-theme-subtle { border-color: var(--border-subtle); }
+
+        .mac-input {
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+        .mac-input:focus {
+            outline: none;
+            border-color: #0A84FF;
+            box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.22);
+        }
+
+        .mac-pill-group {
+            background: var(--pill-group-bg);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .mac-pill-active {
+            background: var(--pill-active-bg);
+            color: var(--pill-active-text);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+        }
+
+        .mac-table-row:hover {
+            background: rgba(148, 163, 184, 0.12);
+        }
+
+        /* ========================================================= */
+        /* ANIMASI SPRING & BOUNCE                                   */
+        /* ========================================================= */
+        @keyframes hamBounce {
+            0% { transform: scale(1); }
+            35% { transform: scale(0.86); }
+            70% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        .animate-ham-bounce {
+            animation: hamBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes dropdownBounce {
+            0% { opacity: 0; transform: translateY(-10px) scale(0.94); }
+            65% { opacity: 1; transform: translateY(3px) scale(1.02); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-dropdown-bounce {
+            transform-origin: top right;
+            animation: dropdownBounce 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes pickerSpringIn {
+            0% { opacity: 0; transform: translateY(-14px) scale(0.92); }
+            60% { opacity: 1; transform: translateY(4px) scale(1.015); }
+            82% { transform: translateY(-1px) scale(0.996); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-picker-spring {
+            transform-origin: top left;
+            animation: pickerSpringIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes dayCellPop {
+            0% { transform: scale(0.76); }
+            55% { transform: scale(1.14); }
+            100% { transform: scale(1); }
+        }
+        .animate-day-pop {
+            animation: dayCellPop 0.30s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes pillSpringTap {
+            0% { transform: scale(1); }
+            40% { transform: scale(0.93); }
+            75% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+        .animate-pill-tap {
+            animation: pillSpringTap 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Calendar Day Cells */
+        .cal-day-btn {
+            position: relative;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 11px;
+            transition: background-color 0.16s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.16s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .cal-day-btn:hover:not(.cal-day-selected) {
+            background: var(--cal-hover-bg);
+            transform: scale(1.08);
+        }
+        .cal-day-in-range {
+            background: var(--cal-range-bg);
+            border-radius: 0;
+        }
+        .cal-day-range-start {
+            border-top-left-radius: 11px;
+            border-bottom-left-radius: 11px;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        .cal-day-range-end {
+            border-top-right-radius: 11px;
+            border-bottom-right-radius: 11px;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+        .cal-day-range-single {
+            border-radius: 11px !important;
+        }
+        .cal-day-selected {
+            background: linear-gradient(135deg, #0A84FF 0%, #2563EB 100%) !important;
+            color: #FFFFFF !important;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(10, 132, 255, 0.38);
+            z-index: 2;
+        }
+        .cal-day-today {
+            box-shadow: inset 0 0 0 1.5px #0A84FF;
+            color: #0A84FF;
+        }
+        .cal-archive-dot {
+            position: absolute;
+            bottom: 3px;
+            width: 4px;
+            height: 4px;
+            border-radius: 999px;
+            background: #10B981;
+        }
+        .cal-day-selected .cal-archive-dot {
+            background: #FFFFFF;
+        }
+
+        .ham-line {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+        }
+        #hamburger-btn.is-open .ham-line-1 { transform: translateY(5px) rotate(45deg); }
+        #hamburger-btn.is-open .ham-line-2 { opacity: 0; }
+        #hamburger-btn.is-open .ham-line-3 { transform: translateY(-5px) rotate(-45deg); }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.7); }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- Backdrop Blur saat Dropdown/DatePicker terbuka -->
+    <div id="menu-blur-overlay" onclick="closeAllPopovers()" class="fixed inset-0 bg-slate-950/20 backdrop-blur-xs z-30 opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+    <!-- ===================================================================== -->
+    <!-- STICKY TOP NAVBAR (macOS Frosted Glass)                               -->
+    <!-- ===================================================================== -->
+    <header class="mac-header sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Brand & Title -->
+                <div class="flex items-center gap-3">
+                    <div onclick="document.getElementById('logo-file-input').click()" title="Klik untuk ganti logo JNE" class="cursor-pointer group relative w-11 h-11 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-theme-subtle shadow-sm flex items-center justify-center overflow-hidden shrink-0">
+                        <img id="jne-header-logo" src="" alt="Logo JNE" class="hidden w-full h-full object-contain p-1">
+                        <svg id="jne-default-svg" viewBox="0 0 120 48" class="w-10 h-10">
+                            <rect width="120" height="48" rx="10" fill="#002F87"/>
+                            <path d="M8 36 L26 12 L34 12 L16 36 Z" fill="#ED1C24"/>
+                            <path d="M20 36 L38 12 L44 12 L26 36 Z" fill="#FFFFFF"/>
+                            <text x="46" y="33" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="23" fill="#FFFFFF" letter-spacing="1">JNE</text>
+                        </svg>
+                        <input type="file" id="logo-file-input" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)">
+                    </div>
+
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-theme-primary">Indikator Google Review</h1>
+                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-600/15 text-blue-700 dark:text-blue-300 border border-blue-500/25">
+                                JNE KCU BANDUNG (<span id="header-branch-count">27</span> Titik)
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-theme-secondary mt-0.5">Monitoring Rating, Pertambahan Ulasan &amp; Target KPI</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Tab Utama (3 Halaman) -->
+                <nav class="mac-pill-group flex items-center gap-1 p-1 rounded-2xl overflow-x-auto max-w-full">
+                    <button id="nav-tab-dashboard" onclick="switchMainView('dashboard')" class="px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold mac-pill-active transition flex items-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-chart-line text-blue-500"></i>
+                        <span>Dashboard Rating</span>
+                    </button>
+                    <button id="nav-tab-reviews" onclick="switchMainView('reviews')" class="px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold text-theme-secondary hover:text-theme-primary transition flex items-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-comments text-emerald-500"></i>
+                        <span>Pertambahan Ulasan</span>
+                    </button>
+                    <button id="nav-tab-input" onclick="switchMainView('input')" class="px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold text-theme-secondary hover:text-theme-primary transition flex items-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-pen-to-square text-rose-500"></i>
+                        <span>Input Manual &amp; Tabel</span>
+                    </button>
+                </nav>
+
+                <!-- Kanan: Theme Toggle & Hamburger Menu -->
+                <div class="flex items-center gap-2 relative">
+                    <div class="mac-pill-group hidden md:flex items-center p-1 rounded-xl">
+                        <button id="theme-light-btn" onclick="setThemeMode('light')" class="px-2.5 py-1 rounded-lg text-xs font-semibold mac-pill-active transition flex items-center gap-1">
+                            <i class="fa-solid fa-sun text-amber-500"></i>
+                            <span>Light</span>
+                        </button>
+                        <button id="theme-dark-btn" onclick="setThemeMode('dark')" class="px-2.5 py-1 rounded-lg text-xs font-medium text-theme-secondary hover:text-theme-primary transition flex items-center gap-1">
+                            <i class="fa-solid fa-moon text-indigo-400"></i>
+                            <span>Dark</span>
+                        </button>
+                    </div>
+
+                    <button id="hamburger-btn" onclick="toggleHamburgerMenu(event)" class="mac-subcard hover:opacity-90 w-10 h-10 rounded-2xl flex flex-col items-center justify-center gap-1 transition cursor-pointer" title="Menu Aksi & Import/Export">
+                        <span class="ham-line ham-line-1 w-4 h-0.5 bg-current rounded-full"></span>
+                        <span class="ham-line ham-line-2 w-4 h-0.5 bg-current rounded-full"></span>
+                        <span class="ham-line ham-line-3 w-4 h-0.5 bg-current rounded-full"></span>
+                    </button>
+
+                    <!-- Dropdown Hamburger Menu -->
+                    <div id="hamburger-dropdown" class="hidden absolute right-0 top-12 w-64 mac-glass-elevated rounded-2xl p-2 z-50 space-y-1 text-xs">
+                        <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-theme-muted">Menu Aksi &amp; Data</div>
+
+                        <button onclick="closeAllPopovers(); openDateArchiveModal();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-indigo-500/15 text-theme-primary font-semibold flex items-center gap-2.5 transition">
+                            <i class="fa-solid fa-calendar-days text-indigo-500 w-4 text-center"></i>
+                            <span>Kelola Arsip &amp; Rekam Tanggal</span>
+                        </button>
+
+                        <button onclick="closeAllPopovers(); openAddLocationModal();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-blue-500/15 text-theme-primary font-semibold flex items-center gap-2.5 transition">
+                            <i class="fa-solid fa-location-dot text-blue-500 w-4 text-center"></i>
+                            <span>Tambah Titik Cabang Baru</span>
+                        </button>
+
+                        <button onclick="closeAllPopovers(); copySummaryReport();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-500/15 text-theme-primary font-semibold flex items-center gap-2.5 transition">
+                            <i class="fa-regular fa-copy text-emerald-500 w-4 text-center"></i>
+                            <span>Salin Ringkasan Analisa</span>
+                        </button>
+
+                        <div class="my-1 border-t border-theme-subtle"></div>
+
+                        <button onclick="closeAllPopovers(); document.getElementById('excel-file-input').click();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-amber-500/15 text-theme-primary font-semibold flex items-center gap-2.5 transition">
+                            <i class="fa-solid fa-file-import text-amber-500 w-4 text-center"></i>
+                            <span>Import Excel (.xlsx)</span>
+                        </button>
+                        <input type="file" id="excel-file-input" accept=".xlsx, .xls" class="hidden" onchange="importFromExcel(event)">
+
+                        <button onclick="closeAllPopovers(); exportToExcel();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-500/15 text-theme-primary font-semibold flex items-center gap-2.5 transition">
+                            <i class="fa-solid fa-file-excel text-emerald-600 w-4 text-center"></i>
+                            <span>Export Laporan Excel (.xlsx)</span>
+                        </button>
+
+                        <button onclick="closeAllPopovers(); document.getElementById('logo-file-input').click();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-500/15 text-theme-primary font-semibold flex items-center gap-2.5 transition">
+                            <i class="fa-regular fa-image text-purple-500 w-4 text-center"></i>
+                            <span>Ganti Logo Header</span>
+                        </button>
+
+                        <div class="md:hidden my-1 border-t border-theme-subtle pt-1 flex items-center justify-between px-3 py-1">
+                            <span class="text-theme-secondary font-semibold">Tema Tampilan</span>
+                            <div class="flex gap-1">
+                                <button onclick="setThemeMode('light')" class="px-2 py-1 rounded-lg mac-subcard font-bold">Light</button>
+                                <button onclick="setThemeMode('dark')" class="px-2 py-1 rounded-lg mac-subcard font-bold">Dark</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================= -->
+            <!-- BAR RENTANG TANGGAL (TANGGAL AWAL - TANGGAL AKHIR)            -->
+            <!-- ============================================================= -->
+            <div class="mt-3 pt-2.5 border-t border-theme-subtle flex flex-wrap items-center justify-between gap-2.5 text-xs relative">
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- Tombol Kapsul Trigger Kalender -->
+                    <button id="date-picker-trigger" onclick="toggleDateRangePicker(event)" class="mac-subcard hover:border-blue-400/60 px-3.5 py-1.5 rounded-2xl flex items-center gap-2.5 font-semibold text-theme-primary shadow-2xs transition cursor-pointer group">
+                        <span class="w-6 h-6 rounded-xl bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i class="fa-regular fa-calendar text-xs"></i>
+                        </span>
+                        <span id="trigger-preset-badge" class="px-2 py-0.5 rounded-lg bg-blue-500/15 text-blue-700 dark:text-blue-300 text-[11px] font-bold">7 hari terakhir</span>
+                        <span class="font-bold tracking-tight">
+                            <span class="label-base-date">17 Nov 2026</span> &ndash; <span class="label-curr-date text-blue-600 dark:text-blue-400">24 Nov 2026</span>
+                        </span>
+                        <i id="date-trigger-chevron" class="fa-solid fa-chevron-down text-[10px] text-theme-muted transition-transform duration-300"></i>
+                    </button>
+
+                    <!-- Info Resolusi Arsip -->
+                    <span id="archive-resolution-note" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-theme-secondary px-2.5 py-1 rounded-xl mac-subcard">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        <span>Data aktif</span>
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <span id="archive-count-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full mac-subcard text-theme-secondary">
+                        2 Titik Arsip
+                    </span>
+                    <button onclick="openDateArchiveModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition flex items-center gap-1.5 shadow-2xs cursor-pointer">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>Rekam Data Tanggal</span>
+                    </button>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- POPOVER KALENDER DUAL-MONTH + PRESETS (TANGGAL AWAL-AKHIR) -->
+                <!-- ========================================================= -->
+                <div id="custom-date-popover" onclick="event.stopPropagation()" class="hidden absolute left-0 top-12 w-full max-w-[740px] mac-glass-elevated rounded-3xl z-50 overflow-hidden">
+                    <div class="flex flex-col md:flex-row">
+                        <!-- Kolom Kiri: Daftar Preset Cepat -->
+                        <div class="md:w-48 p-3 border-b md:border-b-0 md:border-r border-theme-subtle bg-white/25 dark:bg-slate-900/35 flex flex-row md:flex-col gap-1 overflow-x-auto md:overflow-y-auto md:max-h-[380px] shrink-0">
+                            <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-theme-muted mb-0.5">
+                                <i class="fa-solid fa-wand-magic-sparkles text-blue-500"></i>
+                                <span>Rentang Cepat</span>
+                            </div>
+                            <div id="preset-list-container" class="flex flex-row md:flex-col gap-1 w-full"></div>
+                        </div>
+
+                        <!-- Kolom Kanan: Kalender 2 Bulan + Input Tanggal Awal - Akhir -->
+                        <div class="flex-1 p-4 flex flex-col justify-between">
+                            <!-- Header Navigasi Bulan -->
+                            <div class="flex items-center justify-between mb-3">
+                                <button type="button" onclick="shiftCalendarMonths(-1)" class="w-8 h-8 rounded-xl mac-subcard hover:bg-blue-500/15 text-theme-primary flex items-center justify-center transition active:scale-90 cursor-pointer" title="Bulan sebelumnya">
+                                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                                </button>
+
+                                <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+                                    <span id="cal-month-title-left" class="text-xs sm:text-sm font-extrabold text-theme-primary">Oktober 2026</span>
+                                    <span id="cal-month-title-right" class="hidden sm:inline text-xs sm:text-sm font-extrabold text-theme-primary">November 2026</span>
+                                </div>
+
+                                <button type="button" onclick="shiftCalendarMonths(1)" class="w-8 h-8 rounded-xl mac-subcard hover:bg-blue-500/15 text-theme-primary flex items-center justify-center transition active:scale-90 cursor-pointer" title="Bulan berikutnya">
+                                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                                </button>
+                            </div>
+
+                            <!-- Grid 2 Kalender Berdampingan -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <!-- Kalender Kiri -->
+                                <div>
+                                    <div class="grid grid-cols-7 text-center text-[10px] font-bold text-theme-muted mb-1.5">
+                                        <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+                                    </div>
+                                    <div id="cal-grid-left" class="grid grid-cols-7 gap-y-1"></div>
+                                </div>
+
+                                <!-- Kalender Kanan -->
+                                <div class="hidden sm:block">
+                                    <div class="grid grid-cols-7 text-center text-[10px] font-bold text-theme-muted mb-1.5">
+                                        <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+                                    </div>
+                                    <div id="cal-grid-right" class="grid grid-cols-7 gap-y-1"></div>
+                                </div>
+                            </div>
+
+                            <!-- Legenda Titik Arsip -->
+                            <div class="mt-3 pt-2.5 border-t border-theme-subtle flex flex-wrap items-center justify-between gap-2 text-[11px] text-theme-secondary">
+                                <span class="flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                                    <span>Tanggal dengan arsip data</span>
+                                </span>
+                                <span id="picker-selection-hint" class="font-semibold text-blue-600 dark:text-blue-400">Klik tanggal awal dan tanggal akhir</span>
+                            </div>
+
+                            <!-- Bagian Bawah: Input Tanggal Awal - Tanggal Akhir + Tombol Batal / Update -->
+                            <div class="mt-3 pt-3 border-t border-theme-subtle flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <div>
+                                        <span class="block text-[9px] font-bold uppercase tracking-wider text-theme-muted mb-0.5">Tanggal Awal</span>
+                                        <input type="date" id="picker-input-start" onchange="handleManualDateInputInPicker()" class="px-2.5 py-1.5 rounded-xl mac-input text-xs font-bold">
+                                    </div>
+                                    <span class="text-sm font-extrabold text-theme-muted mt-3.5 px-1">&ndash;</span>
+                                    <div>
+                                        <span class="block text-[9px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-0.5">Tanggal Akhir</span>
+                                        <input type="date" id="picker-input-end" onchange="handleManualDateInputInPicker()" class="px-2.5 py-1.5 rounded-xl mac-input text-xs font-bold">
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-2 self-end">
+                                    <button type="button" onclick="cancelDateRangePicker()" class="px-4 py-1.5 rounded-xl mac-subcard hover:opacity-80 text-xs font-bold text-theme-secondary transition cursor-pointer">
+                                        Batal
+                                    </button>
+                                    <button type="button" onclick="applyDateRangePicker()" class="px-5 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-xs font-extrabold text-white shadow-md transition active:scale-95 cursor-pointer">
+                                        Update
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN CONTENT CONTAINER                                                -->
+    <!-- ===================================================================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ================================================================= -->
+        <!-- HALAMAN 1: DASHBOARD UTAMA RATING & SIMULASI KPI                  -->
+        <!-- ================================================================= -->
+        <div id="view-dashboard" class="space-y-6">
+            <!-- 4 Kartu KPI Utama -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Card 1: Rata-rata Rating -->
+                <div class="mac-glass rounded-3xl p-5 relative overflow-hidden">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Rata-rata Rating (<span class="label-curr-date">24 Nov 2026</span>)</p>
+                            <div class="flex items-baseline gap-2 mt-1.5">
+                                <h2 id="kpi-avg-rating" class="text-3xl font-extrabold text-theme-primary">2.98</h2>
+                                <span class="text-sm font-medium text-theme-muted">/ 5.0</span>
+                            </div>
+                        </div>
+                        <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-500 flex items-center justify-center border border-amber-400/30">
+                            <i class="fa-solid fa-star text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3.5 flex items-center justify-between text-xs">
+                        <span class="text-theme-secondary"><span class="label-base-date">17 Nov 2026</span>: <strong id="kpi-prev-avg" class="text-theme-primary">2.99</strong></span>
+                        <span id="kpi-avg-diff" class="font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-300">-0.01</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Indikator Pencapaian KPI (%) -->
+                <div class="mac-glass rounded-3xl p-5 relative overflow-hidden">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Pencapaian Target KPI</p>
+                            <div class="flex items-baseline gap-2 mt-1.5">
+                                <h2 id="kpi-achievement" class="text-3xl font-extrabold text-amber-500">85.19%</h2>
+                            </div>
+                        </div>
+                        <div class="mac-subcard flex items-center gap-1.5 px-2.5 py-1 rounded-xl">
+                            <label for="target-rating-input" class="text-[11px] font-bold text-theme-secondary">Target:</label>
+                            <input type="number" id="target-rating-input" step="0.1" min="1" max="4.9" value="3.5" 
+                                onchange="updateTargetRating(this.value)"
+                                class="w-12 text-xs font-extrabold mac-input rounded-lg px-1 py-0.5 text-center">
+                        </div>
+                    </div>
+                    <div class="mt-3.5">
+                        <div class="w-full bg-white/30 dark:bg-white/10 rounded-full h-2 overflow-hidden">
+                            <div id="kpi-progress-bar" class="bg-amber-500 h-2 rounded-full transition-all duration-500" style="width: 85.19%"></div>
+                        </div>
+                        <div class="flex justify-between text-[11px] text-theme-secondary mt-1.5">
+                            <span>0%</span>
+                            <span id="kpi-status-text" class="font-bold text-amber-600 dark:text-amber-300">Mendekati Target (75-99%)</span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Total Ulasan & GAP -->
+                <div class="mac-glass rounded-3xl p-5 relative overflow-hidden">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Total Ulasan (<span class="label-curr-date">24 Nov 2026</span>)</p>
+                            <div class="flex items-baseline gap-2 mt-1.5">
+                                <h2 id="kpi-total-reviews" class="text-3xl font-extrabold text-theme-primary">14.583</h2>
+                            </div>
+                        </div>
+                        <div class="w-10 h-10 rounded-2xl bg-blue-500/20 text-blue-500 flex items-center justify-center border border-blue-400/30">
+                            <i class="fa-solid fa-comments text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3.5 flex items-center justify-between text-xs">
+                        <span class="text-theme-secondary"><span class="label-base-date">17 Nov 2026</span>: <strong id="kpi-prev-reviews" class="text-theme-primary">14.566</strong></span>
+                        <span id="kpi-gap-reviews" class="font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">+17 ulasan</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Performa Cabang vs Target -->
+                <div class="mac-glass rounded-3xl p-5 relative overflow-hidden">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Cabang Capai Target</p>
+                            <div class="flex items-baseline gap-2 mt-1.5">
+                                <h2 id="kpi-above-target" class="text-3xl font-extrabold text-emerald-500">9</h2>
+                                <span id="kpi-total-branches" class="text-sm font-medium text-theme-muted">/ 27 titik</span>
+                            </div>
+                        </div>
+                        <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-500 flex items-center justify-center border border-emerald-400/30">
+                            <i class="fa-solid fa-building-circle-check text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3.5 flex items-center justify-between text-xs">
+                        <span class="text-theme-secondary">Di Bawah Target (&lt;<span class="target-display">3.5</span>):</span>
+                        <span id="kpi-below-target" class="font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-300">18 titik</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Simulasi & Target Pencapaian KPI -->
+            <section class="mac-glass rounded-3xl overflow-hidden">
+                <div class="px-5 py-4 border-b border-theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center shadow-sm shrink-0">
+                            <i class="fa-solid fa-bullseye text-white text-sm"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-extrabold tracking-tight text-theme-primary">Target Yang Harus Dicapai &amp; Simulasi Bintang 5</h3>
+                            <p class="text-[11px] text-theme-secondary">Kalkulasi otomatis kebutuhan kenaikan poin rating dan tambahan ulasan ★★★★★ untuk mencapai target <strong class="target-display text-theme-primary">3.5</strong> (KPI 100%)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 self-start sm:self-center">
+                        <span id="target-roadmap-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-400/35">
+                            Kurang 14.81% menuju KPI 100%
+                        </span>
+                    </div>
+                </div>
+
+                <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- Kolom 1 -->
+                    <div class="lg:col-span-4 flex flex-col justify-between mac-subcard rounded-2xl p-4 space-y-4">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Kebutuhan Kenaikan Rating KCU</span>
+                            <div class="mt-2 grid grid-cols-2 gap-3">
+                                <div class="mac-glass p-3 rounded-2xl">
+                                    <p class="text-[11px] text-theme-secondary">Defisit Rata-rata</p>
+                                    <p id="sim-avg-deficit" class="text-xl font-extrabold text-rose-500 mt-0.5">+0.52</p>
+                                    <p class="text-[10px] text-theme-muted mt-0.5">poin rating / cabang</p>
+                                </div>
+                                <div class="mac-glass p-3 rounded-2xl">
+                                    <p class="text-[11px] text-theme-secondary">Total Poin Kurang</p>
+                                    <p id="sim-cumulative-deficit" class="text-xl font-extrabold text-theme-primary mt-0.5">+14.00</p>
+                                    <p class="text-[10px] text-theme-muted mt-0.5">akumulasi 27 titik</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-500/15 border border-emerald-400/30 rounded-2xl p-3.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-emerald-800 dark:text-emerald-300">Estimasi Tambahan Ulasan ★★★★★</span>
+                                <i class="fa-solid fa-star text-amber-400"></i>
+                            </div>
+                            <div class="mt-1.5 flex items-baseline gap-2">
+                                <span id="sim-total-5star" class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">0</span>
+                                <span class="text-xs font-semibold text-emerald-800 dark:text-emerald-300">ulasan bintang 5</span>
+                            </div>
+                            <p class="text-[11px] text-theme-secondary mt-1 leading-relaxed">
+                                Total ulasan ★★★★★ baru yang dibutuhkan pada <strong id="sim-below-count" class="text-theme-primary">18</strong> cabang di bawah target agar seluruh cabang mencapai minimal <strong class="target-display text-theme-primary">3.5</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kolom 2 -->
+                    <div class="lg:col-span-4 mac-subcard rounded-2xl p-4 flex flex-col">
+                        <div class="flex items-center justify-between pb-2.5 border-b border-theme-subtle">
+                            <div>
+                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bolt text-amber-500"></i>
+                                    Prioritas Quick Wins (Terdekat Target)
+                                </h4>
+                                <p class="text-[11px] text-theme-muted mt-0.5">Cabang paling mudah didorong menembus target <span class="target-display">3.5</span></p>
+                            </div>
+                        </div>
+                        <div id="quick-wins-list" class="mt-3 space-y-2.5 flex-grow"></div>
+                    </div>
+
+                    <!-- Kolom 3 -->
+                    <div class="lg:col-span-4 mac-subcard rounded-2xl p-4 flex flex-col">
+                        <div class="flex items-center justify-between pb-2.5 border-b border-theme-subtle">
+                            <div>
+                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-fire text-rose-500"></i>
+                                    Fokus Perbaikan Utama (Defisit Terbesar)
+                                </h4>
+                                <p class="text-[11px] text-theme-muted mt-0.5">Titik dengan selisih rating terbesar yang menahan KPI</p>
+                            </div>
+                        </div>
+                        <div id="critical-priority-list" class="mt-3 space-y-2.5 flex-grow"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Grid Section -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Grafik Utama: LANDSCAPE -->
+                <div class="lg:col-span-12 mac-glass rounded-3xl p-5 flex flex-col">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-theme-subtle">
+                        <div>
+                            <h3 class="text-base font-extrabold text-theme-primary flex items-center gap-2">
+                                <i class="fa-solid fa-chart-column text-rose-500"></i>
+                                Grafik Rating per Titik Layanan &mdash; Periode <span class="label-curr-date text-blue-600 dark:text-blue-400">24 Nov 2026</span> (<span id="chart-branch-count">27</span> Lokasi)
+                            </h3>
+                            <p class="text-xs text-theme-secondary mt-0.5">Garis merah putus-putus horizontal menunjukkan batas Target KPI (<span class="target-display font-bold text-theme-primary">3.5</span>)</p>
+                        </div>
+                        <div class="mac-pill-group flex items-center gap-1 p-1 rounded-xl self-start">
+                            <button id="sort-desc-btn" onclick="setChartSort('desc')" class="px-2.5 py-1 text-xs font-semibold rounded-lg mac-pill-active transition">
+                                Tertinggi
+                            </button>
+                            <button id="sort-asc-btn" onclick="setChartSort('asc')" class="px-2.5 py-1 text-xs font-medium rounded-lg text-theme-secondary hover:text-theme-primary transition">
+                                Terendah
+                            </button>
+                            <button id="sort-default-btn" onclick="setChartSort('default')" class="px-2.5 py-1 text-xs font-medium rounded-lg text-theme-secondary hover:text-theme-primary transition">
+                                Urutan Tabel
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4 text-xs text-theme-secondary my-3">
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> Memenuhi Target (&ge; <span class="target-display">3.5</span>)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span> Perlu Perhatian (2.5 - 3.4)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-rose-500 inline-block"></span> Kritis (&lt; 2.5)</span>
+                    </div>
+
+                    <div class="overflow-x-auto pb-1">
+                        <div class="relative w-full min-w-[780px]" style="height: 390px;">
+                            <canvas id="branchRatingChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Baris Bawah Grafik: Tren KPI & Distribusi Highlight -->
+                <div class="lg:col-span-6 mac-glass rounded-3xl p-5 flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-theme-subtle">
+                        <div>
+                            <h3 class="text-base font-extrabold text-theme-primary flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-trend-up text-emerald-500"></i>
+                                Tren Historis Pencapaian KPI (%)
+                            </h3>
+                            <p class="text-xs text-theme-secondary mt-0.5">Otomatis menggabungkan riwayat 2026 &amp; seluruh arsip tanggal tersimpan</p>
+                        </div>
+                        <button onclick="openDateArchiveModal()" class="text-xs bg-blue-600/90 hover:bg-blue-600 text-white font-semibold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1 shadow-sm" title="Rekam snapshot ke tanggal tertentu">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Rekam</span>
+                        </button>
+                    </div>
+                    <div class="relative w-full h-64 mt-3">
+                        <canvas id="trendKpiChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 mac-glass rounded-3xl p-5 flex flex-col justify-between">
+                    <div class="pb-3 border-b border-theme-subtle">
+                        <h3 class="text-base font-extrabold text-theme-primary flex items-center gap-2">
+                            <i class="fa-solid fa-chart-pie text-blue-500"></i>
+                            Distribusi Highlight Ulasan Pelanggan
+                        </h3>
+                        <p class="text-xs text-theme-secondary mt-0.5">Pengelompokan isu utama pada periode <span class="label-curr-date font-bold">24 Nov 2026</span></p>
+                    </div>
+                    <div class="relative w-full h-64 mt-3 flex items-center justify-center">
+                        <canvas id="highlightCategoryChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Analisa Otomatis -->
+                <div class="lg:col-span-12 mac-glass rounded-3xl p-5">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-clipboard-check text-emerald-500"></i>
+                            Ringkasan Hasil Analisa (<span class="label-base-date">17 Nov 2026</span> &ndash; <span class="label-curr-date">24 Nov 2026</span>)
+                        </h4>
+                        <button onclick="copySummaryReport()" class="mac-subcard hover:opacity-80 text-xs px-2.5 py-1 rounded-lg text-theme-primary font-semibold transition">
+                            <i class="fa-regular fa-copy mr-1"></i>Salin
+                        </button>
+                    </div>
+                    <div id="auto-analysis-preview" class="text-xs text-theme-secondary space-y-1.5 leading-relaxed font-medium"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- HALAMAN 2: MENU PERTAMBAHAN ULASAN (TANGGAL AWAL - TANGGAL AKHIR) -->
+        <!-- ================================================================= -->
+        <div id="view-reviews" class="hidden space-y-6">
+            <!-- KPI Cards Pertambahan Ulasan -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="mac-glass rounded-3xl p-5">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Ulasan (<span class="label-base-date">17 Nov 2026</span>)</p>
+                            <h2 id="rev-kpi-prev" class="text-3xl font-extrabold text-theme-primary mt-1.5">14.566</h2>
+                        </div>
+                        <div class="w-10 h-10 rounded-2xl bg-slate-500/20 text-slate-600 dark:text-slate-300 flex items-center justify-center border border-slate-400/30">
+                            <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+                        </div>
+                    </div>
+                    <p class="text-xs text-theme-secondary mt-3">Total ulasan pada tanggal awal</p>
+                </div>
+
+                <div class="mac-glass rounded-3xl p-5">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Ulasan (<span class="label-curr-date">24 Nov 2026</span>)</p>
+                            <h2 id="rev-kpi-curr" class="text-3xl font-extrabold text-blue-600 dark:text-blue-400 mt-1.5">14.583</h2>
+                        </div>
+                        <div class="w-10 h-10 rounded-2xl bg-blue-500/20 text-blue-500 flex items-center justify-center border border-blue-400/30">
+                            <i class="fa-solid fa-comments text-lg"></i>
+                        </div>
+                    </div>
+                    <p class="text-xs text-theme-secondary mt-3">Total ulasan pada tanggal akhir</p>
+                </div>
+
+                <div class="mac-glass rounded-3xl p-5">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Pertambahan Ulasan (GAP)</p>
+                            <div class="flex items-baseline gap-2 mt-1.5">
+                                <h2 id="rev-kpi-gap" class="text-3xl font-extrabold text-emerald-500">+17</h2>
+                                <span id="rev-kpi-pct" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">+0.12%</span>
+                            </div>
+                        </div>
+                        <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-500 flex items-center justify-center border border-emerald-400/30">
+                            <i class="fa-solid fa-arrow-trend-up text-lg"></i>
+                        </div>
+                    </div>
+                    <p class="text-xs text-theme-secondary mt-3">Selisih bersih periode terpilih</p>
+                </div>
+
+                <div class="mac-glass rounded-3xl p-5">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Cabang Bertambah Ulasan</p>
+                            <div class="flex items-baseline gap-2 mt-1.5">
+                                <h2 id="rev-kpi-active-branches" class="text-3xl font-extrabold text-amber-500">0</h2>
+                                <span id="rev-kpi-total-branches" class="text-sm font-medium text-theme-muted">/ 27 titik</span>
+                            </div>
+                        </div>
+                        <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-500 flex items-center justify-center border border-amber-400/30">
+                            <i class="fa-solid fa-store text-lg"></i>
+                        </div>
+                    </div>
+                    <p id="rev-kpi-top-branch" class="text-xs text-theme-secondary mt-3 truncate">Terbanyak: -</p>
+                </div>
+            </section>
+
+            <!-- Grafik 1: Perbandingan Total Ulasan Tanggal Awal - Tanggal Akhir -->
+            <section class="mac-glass rounded-3xl p-5 flex flex-col">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-theme-subtle">
+                    <div>
+                        <h3 class="text-base font-extrabold text-theme-primary flex items-center gap-2">
+                            <i class="fa-solid fa-scale-balanced text-blue-500"></i>
+                            Grafik Jumlah Ulasan: <span class="label-base-date text-theme-secondary">17 Nov 2026</span> &ndash; <span class="label-curr-date text-blue-600 dark:text-blue-400">24 Nov 2026</span>
+                        </h3>
+                        <p class="text-xs text-theme-secondary mt-0.5">Jumlah ulasan per titik layanan pada tanggal awal dan tanggal akhir periode</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="mac-subcard px-3 py-1.5 rounded-xl text-xs font-semibold text-theme-primary flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" id="rev-only-changed-cb" onchange="renderReviewsCharts()" class="rounded text-blue-600 focus:ring-blue-500">
+                            <span>Hanya yang ada pertambahan (GAP &ne; 0)</span>
+                        </label>
+
+                        <div class="mac-pill-group flex items-center gap-1 p-1 rounded-xl">
+                            <button id="rev-sort-gap-btn" onclick="setReviewChartSort('gap')" class="px-2.5 py-1 text-xs font-semibold rounded-lg mac-pill-active transition">
+                                GAP Terbanyak
+                            </button>
+                            <button id="rev-sort-total-btn" onclick="setReviewChartSort('total')" class="px-2.5 py-1 text-xs font-medium rounded-lg text-theme-secondary hover:text-theme-primary transition">
+                                Total Ulasan
+                            </button>
+                            <button id="rev-sort-default-btn" onclick="setReviewChartSort('default')" class="px-2.5 py-1 text-xs font-medium rounded-lg text-theme-secondary hover:text-theme-primary transition">
+                                Urutan Tabel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-5 text-xs text-theme-secondary my-3">
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-slate-400/80 inline-block"></span> <span class="label-base-date">17 Nov 2026</span> (Tanggal Awal)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blue-500 inline-block"></span> <span class="label-curr-date">24 Nov 2026</span> (Tanggal Akhir)</span>
+                </div>
+
+                <div class="overflow-x-auto pb-1">
+                    <div class="relative w-full min-w-[780px]" style="height: 380px;">
+                        <canvas id="headToHeadReviewChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grafik 2: Peringkat GAP Pertambahan Ulasan -->
+            <section class="mac-glass rounded-3xl p-5 flex flex-col">
+                <div class="pb-4 border-b border-theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base font-extrabold text-theme-primary flex items-center gap-2">
+                            <i class="fa-solid fa-chart-simple text-emerald-500"></i>
+                            Grafik Selisih Pertambahan Ulasan per Cabang (GAP Periode)
+                        </h3>
+                        <p class="text-xs text-theme-secondary mt-0.5">Menampilkan selisih bersih penambahan ulasan baru (<span class="text-emerald-500 font-bold">+ulasan</span>) periode <span class="label-base-date font-semibold">17 Nov 2026</span> &ndash; <span class="label-curr-date font-semibold">24 Nov 2026</span></p>
+                    </div>
+                    <span id="rev-gap-summary-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-400/35 self-start sm:self-center">
+                        Total GAP: +17 Ulasan
+                    </span>
+                </div>
+
+                <div class="overflow-x-auto pb-1 mt-3">
+                    <div class="relative w-full min-w-[780px]" style="height: 320px;">
+                        <canvas id="gapDeltaReviewChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- HALAMAN 3: MENU TERPISAH INPUT MANUAL & MONITORING PER CABANG         -->
+        <!-- ===================================================================== -->
+        <div id="view-input" class="hidden space-y-5">
+            <!-- Mini Summary Bar -->
+            <div class="mac-glass rounded-3xl p-4 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs">
+                    <div>
+                        <span class="text-theme-muted block text-[10px] uppercase font-bold">Rata-rata Rating</span>
+                        <span id="mini-avg-rating" class="text-lg font-extrabold text-theme-primary">2.98</span>
+                    </div>
+                    <div class="h-7 w-px bg-white/30"></div>
+                    <div>
+                        <span class="text-theme-muted block text-[10px] uppercase font-bold">Pencapaian KPI</span>
+                        <span id="mini-kpi-pct" class="text-lg font-extrabold text-amber-500">85.19%</span>
+                    </div>
+                    <div class="h-7 w-px bg-white/30"></div>
+                    <div>
+                        <span class="text-theme-muted block text-[10px] uppercase font-bold">Total Ulasan</span>
+                        <span id="mini-total-reviews" class="text-lg font-extrabold text-theme-primary">14.583</span>
+                    </div>
+                    <div class="h-7 w-px bg-white/30"></div>
+                    <div>
+                        <span class="text-theme-muted block text-[10px] uppercase font-bold">Kebutuhan ★5</span>
+                        <span id="mini-needed-5star" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">+0</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="openDateArchiveModal()" class="bg-indigo-600/90 hover:bg-indigo-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>Rekam Data ke Tanggal</span>
+                    </button>
+                    <button onclick="switchMainView('reviews')" class="bg-emerald-600/90 hover:bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-chart-column"></i>
+                        <span>Grafik Pertambahan Ulasan</span>
+                    </button>
+                    <button onclick="switchMainView('dashboard')" class="bg-blue-600/90 hover:bg-blue-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Dashboard Rating</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabel Input Manual -->
+            <section class="mac-glass rounded-3xl overflow-hidden">
+                <div class="p-5 border-b border-theme-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-theme-primary flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square text-rose-500"></i>
+                            Input Manual &amp; Monitoring Data (<span class="label-base-date">17 Nov 2026</span> &ndash; <span class="label-curr-date">24 Nov 2026</span>)
+                        </h3>
+                        <p class="text-xs text-theme-secondary mt-0.5">Perubahan langsung tersimpan ke arsip tanggal akhir (<strong class="label-curr-date">24 Nov 2026</strong>). Gunakan tombol <strong>Rekam Data ke Tanggal</strong> untuk menyimpan ke tanggal lain.</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="relative">
+                            <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-theme-muted text-xs"></i>
+                            <input type="text" id="search-input" onkeyup="filterTable()" placeholder="Cari nama cabang..." 
+                                class="pl-8 pr-3 py-1.5 text-xs mac-input rounded-xl w-44 sm:w-56">
+                        </div>
+
+                        <select id="status-filter" onchange="filterTable()" class="py-1.5 px-2.5 text-xs mac-input rounded-xl font-semibold">
+                            <option value="all">Semua Cabang</option>
+                            <option value="above">Capai Target (&ge; Target)</option>
+                            <option value="below">Di Bawah Target (&lt; Target)</option>
+                            <option value="critical">Kritis (&lt; 2.5)</option>
+                        </select>
+
+                        <button onclick="confirmResetDefault()" class="mac-subcard hover:opacity-80 text-theme-primary text-xs font-semibold px-2.5 py-1.5 rounded-xl transition" title="Reset arsip ke data awal">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr style="background: var(--table-header-bg);" class="text-white text-[11px] uppercase tracking-wider backdrop-blur-md">
+                                <th class="py-3 px-3 text-center w-10">No</th>
+                                <th class="py-3 px-3 min-w-[190px]">Nama Titik / Cabang</th>
+                                <th class="py-3 px-2 text-center w-14">Maps</th>
+                                <th class="py-3 px-3 text-center bg-black/20">Rating (<span class="label-base-short">17 Nov</span>)</th>
+                                <th class="py-3 px-3 text-center bg-blue-600/30 border-x border-white/15">Rating (<span class="label-curr-short">24 Nov</span>)</th>
+                                <th class="py-3 px-2 text-center">Selisih</th>
+                                <th class="py-3 px-3 text-center bg-emerald-600/25 border-x border-white/15">Target ★★★★★</th>
+                                <th class="py-3 px-3 text-center bg-black/20">Ulasan (<span class="label-base-short">17 Nov</span>)</th>
+                                <th class="py-3 px-3 text-center bg-blue-600/30 border-x border-white/15">Ulasan (<span class="label-curr-short">24 Nov</span>)</th>
+                                <th class="py-3 px-2 text-center">GAP</th>
+                                <th class="py-3 px-3 min-w-[230px]">Highlight Ulasan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="locations-table-body" class="divide-y divide-white/25 dark:divide-white/10 text-xs"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mac-header border-t border-b-0 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-theme-secondary gap-2">
+            <p>&copy; 2026 Dashboard Monitoring Google Review - JNE KCU Bandung.</p>
+            <p class="flex items-center gap-1.5 font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                <span>Frosted Glassmorphism UI &bull; Spring Interactive Date Picker</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL KELOLA ARSIP TANGGAL / BULAN / TAHUN CUSTOM                     -->
+    <!-- ===================================================================== -->
+    <div id="date-archive-modal" class="fixed inset-0 bg-slate-950/55 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="mac-glass-elevated rounded-3xl max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="px-5 py-3.5 border-b border-theme-subtle flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-[#FF5F56] inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#FFBD2E] inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#27C93F] inline-block"></span>
+                    <h3 class="font-bold text-sm text-theme-primary ml-2">Kelola Arsip Data per Tanggal</h3>
+                </div>
+                <button onclick="closeDateArchiveModal()" class="text-theme-muted hover:text-theme-primary">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-5 text-xs">
+                <!-- Blok 1: Simpan Data Saat Ini ke Tanggal Custom -->
+                <div class="mac-subcard rounded-2xl p-4 space-y-3">
+                    <h4 class="font-extrabold text-theme-primary flex items-center gap-2">
+                        <i class="fa-solid fa-camera text-indigo-500"></i>
+                        1. Rekam Data Saat Ini ke Tanggal Tertentu
+                    </h4>
+                    <p class="text-theme-secondary">Setelah meng-import file Excel terbaru atau mengubah angka di tabel, simpan snapshot-nya ke tanggal yang diinginkan agar muncul di kalender:</p>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <input type="date" id="archive-custom-date-input" class="px-3 py-2 mac-input rounded-xl font-bold">
+                        <input type="text" id="archive-custom-note-input" placeholder="Catatan opsional (misal: Minggu 4 Nov)" class="px-3 py-2 mac-input rounded-xl flex-grow min-w-[160px]">
+                        <button onclick="saveCurrentDataToCustomDate()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>Simpan Snapshot</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Blok 2: Muat File Excel Lama Langsung ke Tanggal Tertentu -->
+                <div class="mac-subcard rounded-2xl p-4 space-y-3">
+                    <h4 class="font-extrabold text-theme-primary flex items-center gap-2">
+                        <i class="fa-solid fa-file-import text-amber-500"></i>
+                        2. Import File Excel ke Tanggal Tertentu
+                    </h4>
+                    <p class="text-theme-secondary">Punya file Excel lama dari tanggal/bulan sebelumnya? Pilih tanggalnya lalu pilih file <code>.xlsx</code>-nya:</p>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <input type="date" id="import-archive-date-input" class="px-3 py-2 mac-input rounded-xl font-bold">
+                        <button onclick="triggerArchiveExcelImport()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <span>Pilih File Excel (.xlsx)</span>
+                        </button>
+                        <input type="file" id="archive-excel-file-input" accept=".xlsx, .xls" class="hidden" onchange="handleArchiveExcelUpload(event)">
+                    </div>
+                </div>
+
+                <!-- Blok 3: Daftar Arsip Tanggal yang Sudah Tersimpan -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-extrabold text-theme-primary">3. Daftar Tanggal Tersimpan di Database</h4>
+                        <div class="flex items-center gap-2">
+                            <button onclick="exportAllArchivesJson()" class="mac-subcard hover:opacity-80 px-2.5 py-1 rounded-lg font-semibold text-theme-primary transition cursor-pointer" title="Unduh seluruh arsip tanggal sebagai file cadangan">
+                                <i class="fa-solid fa-download mr-1 text-blue-500"></i>Backup Arsip
+                            </button>
+                            <button onclick="document.getElementById('restore-archive-json-input').click()" class="mac-subcard hover:opacity-80 px-2.5 py-1 rounded-lg font-semibold text-theme-primary transition cursor-pointer" title="Muat file cadangan arsip">
+                                <i class="fa-solid fa-upload mr-1 text-emerald-500"></i>Restore
+                            </button>
+                            <input type="file" id="restore-archive-json-input" accept=".json" class="hidden" onchange="importAllArchivesJson(event)">
+                        </div>
+                    </div>
+                    <div id="archive-dates-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Titik Lokasi Baru -->
+    <div id="add-modal" class="fixed inset-0 bg-slate-950/50 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="mac-glass-elevated rounded-3xl max-w-md w-full overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-theme-subtle flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-[#FF5F56] inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#FFBD2E] inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#27C93F] inline-block"></span>
+                    <h3 class="font-bold text-sm text-theme-primary ml-2">Tambah Titik Lokasi Baru</h3>
+                </div>
+                <button onclick="closeAddLocationModal()" class="text-theme-muted hover:text-theme-primary">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+            <form id="add-location-form" onsubmit="handleAddLocation(event)" class="p-5 space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-theme-secondary mb-1">Nama Cabang / Gerai *</label>
+                    <input type="text" id="new-loc-name" required placeholder="Contoh: JNE Dago Bandung" class="w-full px-3 py-2 mac-input rounded-xl">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-theme-secondary mb-1">Link Google Maps</label>
+                    <input type="url" id="new-loc-maps" placeholder="https://maps.app.goo.gl/..." class="w-full px-3 py-2 mac-input rounded-xl">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-theme-secondary mb-1">Rating Awal *</label>
+                        <input type="number" id="new-loc-rating" step="0.1" min="1" max="5" value="4.0" required class="w-full px-3 py-2 mac-input rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-theme-secondary mb-1">Jumlah Ulasan *</label>
+                        <input type="number" id="new-loc-reviews" min="0" value="10" required class="w-full px-3 py-2 mac-input rounded-xl">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-theme-secondary mb-1">Kategori Highlight Ulasan</label>
+                    <select id="new-loc-highlight" class="w-full px-3 py-2 mac-input rounded-xl">
+                        <option value="Review Terkait Layanan & Fasilitas Yang Baik">Review Terkait Layanan &amp; Fasilitas Yang Baik</option>
+                        <option value="Review Komplain Terkait Kendala Kiriman">Review Komplain Terkait Kendala Kiriman</option>
+                        <option value="Review Komplain Terkait Kendala Kiriman Yang Belum Terkirim">Review Komplain Terkait Kendala Kiriman Yang Belum Terkirim</option>
+                        <option value="Review Komplain Terkait Kendala Kurir">Review Komplain Terkait Kendala Kurir</option>
+                        <option value="Review Komplain Terkait Kendala Pelayanan">Review Komplain Terkait Kendala Pelayanan</option>
+                    </select>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeAddLocationModal()" class="px-4 py-2 text-xs font-semibold text-theme-secondary mac-subcard hover:opacity-80 rounded-xl">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-xl shadow-sm">Simpan Titik</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Custom -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-950/50 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="mac-glass-elevated rounded-3xl max-w-sm w-full overflow-hidden p-5">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-500 flex items-center justify-center shrink-0 border border-amber-400/30">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <h3 id="confirm-title" class="font-bold text-base text-theme-primary">Konfirmasi Aksi</h3>
+            </div>
+            <p id="confirm-message" class="text-xs text-theme-secondary leading-relaxed mb-5">Apakah Anda yakin?</p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeConfirmModal()" class="px-3.5 py-2 text-xs font-semibold text-theme-secondary mac-subcard hover:opacity-80 rounded-xl">Batal</button>
+                <button id="confirm-yes-btn" class="px-3.5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-xl shadow-sm">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. DATA AWAL (27 TITIK LAYANAN JNE KCU BANDUNG)
+        // =========================================================================
+        const DEFAULT_LOCATIONS = [
+            { id: 1, name: "JNE Setrasari Plaza", prevRating: 4.4, newRating: 4.4, prevReviews: 1000, newReviews: 1001, highlight: "Review Terkait Layanan & Fasilitas Yang Baik", maps: "https://maps.app.goo.gl/mLfXnpgwcznHsQEQ6" },
+            { id: 2, name: "JNE Naripan", prevRating: 3.5, newRating: 3.5, prevReviews: 1556, newReviews: 1557, highlight: "Review Komplain Terkait Kendala Kiriman", maps: "https://maps.app.goo.gl/bPAu9JtkPRsgNngs6" },
+            { id: 3, name: "JNE Kawaluyaan", prevRating: 4.0, newRating: 4.0, prevReviews: 888, newReviews: 888, highlight: "Review Terkait Layanan & Fasilitas Yang Baik", maps: "https://maps.app.goo.gl/NyMUhbiwKCgC6bg5A" },
+            { id: 4, name: "JNE Soetta 452", prevRating: 3.0, newRating: 3.0, prevReviews: 4123, newReviews: 4126, highlight: "Review Komplain Terkait Kendala Kiriman Yang Belum Terkirim", maps: "https://maps.app.goo.gl/FYouBqsV2DDUZcSJ8" },
+            { id: 5, name: "JNE Station Center Gedebage", prevRating: 2.6, newRating: 2.6, prevReviews: 1805, newReviews: 1807, highlight: "Review Komplain Terkait Kendala Kiriman Yang Belum Terkirim", maps: "https://maps.app.goo.gl/pJBc5TWR67CYPyiP6" },
+            { id: 6, name: "JNE Fulfillment Center", prevRating: 4.2, newRating: 4.2, prevReviews: 22, newReviews: 22, highlight: "Review Terkait Fasilitas Yang Luas", maps: "https://maps.app.goo.gl/bayJvVvRzdXP72LA7" },
+            { id: 7, name: "JNE Cabang Sumedang", prevRating: 3.2, newRating: 3.2, prevReviews: 109, newReviews: 109, highlight: "Review Komplain Terkait Kendala Kiriman", maps: "https://maps.app.goo.gl/ioDnGz8vvndogciK9" },
+            { id: 8, name: "JNE Sumedang Sales Counter", prevRating: 3.0, newRating: 3.0, prevReviews: 348, newReviews: 348, highlight: "Review Komplain Terkait Kendala Kiriman", maps: "https://maps.app.goo.gl/EEwz1G8E5UBQi3EZA" },
+            { id: 9, name: "JNE Tanjungsari Sumedang", prevRating: 3.6, newRating: 3.6, prevReviews: 247, newReviews: 247, highlight: "Review Komplain Terkait Kendala Kiriman", maps: "https://maps.app.goo.gl/EVEsmetqcSfu1XBw7" },
+            { id: 10, name: "JNE Cabang Cimareme", prevRating: 3.9, newRating: 3.9, prevReviews: 470, newReviews: 470, highlight: "Review Komplain Terkait Kendala Kiriman", maps: "https://maps.app.goo.gl/PQXiV9xAhwK47SL78" },
+            { id: 11, name: "JNE Hub Gadibangkong Cimareme", prevRating: 2.3, newRating: 2.3, prevReviews: 481, newReviews: 481, highlight: "Review Komplain Terkait Kendala Kurir", maps: "https://maps.app.goo.gl/S48VX1t33vHFMzF59" },
+            { id: 12, name: "JNE Cililin Hub Cimareme", prevRating: 2.1, newRating: 2.1, prevReviews: 245, newReviews: 245, highlight: "Review Komplain Terkait Kendala Kurir", maps: "https://maps.app.goo.gl/QYwkDc5BRB29izxK6" },
+            { id: 13, name: "JNE BDO SOREANG WAREHOUSE", prevRating: 1.9, newRating: 1.9, prevReviews: 82, newReviews: 83, highlight: "Review Komplain Terkait Kendala Kiriman Yang Belum Terkirim", maps: "https://maps.app.goo.gl/HgwEsPV1w2JhEJYC9" },
+            { id: 14, name: "JNE Ciherang Soreang", prevRating: 2.5, newRating: 2.5, prevReviews: 222, newReviews: 225, highlight: "Review Komplain Terkait Kendala Kiriman", maps: "https://maps.app.goo.gl/ZqTTKzoC1NvTjFEU9" },
+            { id: 15, name: "JNE Cikawung Soreang", prevRating: 1.8, newRating: 1.8, prevReviews: 103, newReviews: 105, highlight: "Review Komplain Terkait Kendala Kiriman", maps: "https://maps.app.goo.gl/AEEM2vYYGH1GkbnQ6" },
+            { id: 16, name: "JNE Pangalengan Soreang", prevRating: 4.1, newRating: 4.1, prevReviews: 20, newReviews: 20, highlight: "Review Komplain Terkait Kendala Kiriman", maps: "https://maps.app.goo.gl/xjYYA5wefrDbnety6" },
+            { id: 17, name: "JNE Ciwidey Soreang", prevRating: 2.1, newRating: 2.0, prevReviews: 141, newReviews: 144, highlight: "Review Komplain Terkait Kendala Kiriman", maps: "https://maps.app.goo.gl/uXAmWNY8VGwBmStB8" },
+            { id: 18, name: "JNE Cabang Rancaekek", prevRating: 2.4, newRating: 2.4, prevReviews: 180, newReviews: 178, highlight: "Review Komplain Terkait Kendala Kiriman", maps: "https://maps.app.goo.gl/wrjkYKnu6CFM93fP7" },
+            { id: 19, name: "JNE Majasetra", prevRating: 2.6, newRating: 2.6, prevReviews: 79, newReviews: 79, highlight: "Review Komplain Terkait Kendala Kiriman", maps: "https://maps.app.goo.gl/LCGrGoxdzoY9wCAM7" },
+            { id: 20, name: "JNE Cinangsih Cikalong Cianjur", prevRating: 2.6, newRating: 2.6, prevReviews: 116, newReviews: 116, highlight: "Review Komplain Terkait Kendala Kiriman", maps: "https://maps.app.goo.gl/Km5Jqd2ZdzoGoNGs7" },
+            { id: 21, name: "JNE Ciranjang Cianjur", prevRating: 3.8, newRating: 3.7, prevReviews: 37, newReviews: 38, highlight: "Review Komplain Terkait Kendala Kiriman", maps: "https://maps.app.goo.gl/tXXV3zQBWrdvqptd6" },
+            { id: 22, name: "JNE Cipanas Cianjur", prevRating: 2.2, newRating: 2.2, prevReviews: 333, newReviews: 333, highlight: "Review Komplain Terkait Kendala Kiriman", maps: "https://maps.app.goo.gl/H9TvgeqvzQ6A3SMS9" },
+            { id: 23, name: "JNE Hub Rawabango Cianjur", prevRating: 1.3, newRating: 1.3, prevReviews: 513, newReviews: 513, highlight: "Review Komplain Terkait Kendala Kiriman Yang Belum Terkirim", maps: "https://maps.app.goo.gl/eE3TiqwkH79Xza917" },
+            { id: 24, name: "JNE Cabang Garut", prevRating: 3.1, newRating: 3.1, prevReviews: 1148, newReviews: 1148, highlight: "Review Komplain Terkait Kendala Kiriman Yang Belum Terkirim", maps: "https://maps.app.goo.gl/JVZrqvNPE5yWMvdq6" },
+            { id: 25, name: "JNE Cikelet Garut", prevRating: 3.6, newRating: 3.5, prevReviews: 29, newReviews: 30, highlight: "Review Komplain Terkait Kendala Pelayanan", maps: "https://maps.app.goo.gl/zC5FtgWMWiL7CGwQA" },
+            { id: 26, name: "JNE Bungbulang Garut", prevRating: 4.2, newRating: 4.2, prevReviews: 20, newReviews: 20, highlight: "Review Komplain Terkait Kendala Kurir", maps: "https://maps.app.goo.gl/wSxYjFrnph9pwPot5" },
+            { id: 27, name: "JNE Hub Mayora Garut", prevRating: 2.8, newRating: 2.8, prevReviews: 249, newReviews: 250, highlight: "Review Komplain Terkait Kendala Kiriman Yang Belum Terkirim", maps: "https://maps.app.goo.gl/S7gV6PVxnxN3BKqL7" }
+        ];
+
+        const BASE_2026_TREND = [
+            { label: "Jan W4", kpi: 70.58 },
+            { label: "Mar W2", kpi: 74.10 },
+            { label: "Mei W4", kpi: 78.25 },
+            { label: "Jul W3", kpi: 81.50 },
+            { label: "Sep W3", kpi: 84.34 },
+            { label: "Okt W4", kpi: 85.40 }
+        ];
+
+        const HIGHLIGHT_OPTIONS = [
+            "Review Terkait Layanan & Fasilitas Yang Baik",
+            "Review Terkait Fasilitas Yang Luas",
+            "Review Komplain Terkait Kendala Kiriman",
+            "Review Komplain Terkait Kendala Kiriman Yang Belum Terkirim",
+            "Review Komplain Terkait Kendala Kurir",
+            "Review Komplain Terkait Kendala Pelayanan"
+        ];
+
+        const STORAGE_PREFIX = 'jne_bdg_drive_d_review_v5_';
+        const DEFAULT_BASE_DATE = '2026-11-17';
+        const DEFAULT_CURR_DATE = '2026-11-24';
+
+        let dateArchives = {};
+        let selectedStartDate = DEFAULT_BASE_DATE;
+        let selectedEndDate = DEFAULT_CURR_DATE;
+        let activePresetId = '7d';
+
+        // Temporary state saat popover kalender dibuka
+        let tempStartDate = DEFAULT_BASE_DATE;
+        let tempEndDate = DEFAULT_CURR_DATE;
+        let tempPresetId = '7d';
+        let calSelectionStep = 0; // 0 = klik tanggal awal berikutnya, 1 = klik tanggal akhir berikutnya
+        let calViewYear = 2026;
+        let calViewMonth = 9; // 0-indexed: 9 = Oktober (kiri=Okt, kanan=Nov)
+
+        let locationsData = [];
+        let targetRating = 3.5;
+        let chartSortMode = 'desc';
+        let reviewChartSortMode = 'gap';
+        let currentTheme = 'light';
+        let activeMainView = 'dashboard';
+
+        let branchChartInstance = null;
+        let trendChartInstance = null;
+        let highlightChartInstance = null;
+        let headToHeadReviewChartInstance = null;
+        let gapDeltaReviewChartInstance = null;
+
+        const BULAN_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agt", "Sep", "Okt", "Nov", "Des"];
+        const BULAN_FULL_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+        const DATE_PRESETS = [
+            { id: 'yesterday', label: 'Kemarin' },
+            { id: '7d', label: '7 hari terakhir' },
+            { id: '28d', label: '28 hari terakhir' },
+            { id: '30d', label: '30 hari terakhir' },
+            { id: '90d', label: '90 hari terakhir' },
+            { id: 'this_week', label: 'Minggu ini' },
+            { id: 'this_month', label: 'Bulan ini' },
+            { id: 'this_year', label: 'Tahun ini' },
+            { id: 'last_week', label: 'Minggu lalu' },
+            { id: 'last_month', label: 'Bulan lalu' },
+            { id: 'custom', label: 'Kustom' }
+        ];
+
+        // =========================================================================
+        // 2. HELPER TANGGAL & RESOLUSI ARSIP
+        // =========================================================================
+        function toIsoDate(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseIsoDate(isoStr) {
+            const [y, m, d] = isoStr.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        function addDaysIso(isoStr, deltaDays) {
+            const dt = parseIsoDate(isoStr);
+            dt.setDate(dt.getDate() + deltaDays);
+            return toIsoDate(dt);
+        }
+
+        function formatIndoDate(isoDate, shortMode = false) {
+            if (!isoDate || !isoDate.includes('-')) return isoDate || '-';
+            const [y, m, d] = isoDate.split('-');
+            const dayNum = parseInt(d, 10);
+            const monthName = BULAN_ID[parseInt(m, 10) - 1] || m;
+            return shortMode ? `${dayNum} ${monthName}` : `${dayNum} ${monthName} ${y}`;
+        }
+
+        function getTodayIsoString() {
+            return toIsoDate(new Date());
+        }
+
+        function getLatestArchiveDate() {
+            const keys = Object.keys(dateArchives).sort();
+            return keys.length > 0 ? keys[keys.length - 1] : DEFAULT_CURR_DATE;
+        }
+
+        function resolveSnapshotForDate(targetIso) {
+            const sorted = Object.keys(dateArchives).sort();
+            if (sorted.length === 0) return null;
+            if (dateArchives[targetIso]) {
+                return { exact: true, matchedDate: targetIso, snapshot: dateArchives[targetIso] };
+            }
+            let bestBefore = null;
+            for (const dt of sorted) {
+                if (dt <= targetIso) bestBefore = dt;
+            }
+            const chosenKey = bestBefore || sorted[0];
+            return { exact: false, matchedDate: chosenKey, snapshot: dateArchives[chosenKey] };
+        }
+
+        function computePresetRange(presetId) {
+            const anchorIso = getLatestArchiveDate();
+            const anchor = parseIsoDate(anchorIso);
+
+            if (presetId === 'yesterday') {
+                const yest = addDaysIso(anchorIso, -1);
+                return { start: yest, end: anchorIso };
+            }
+            if (presetId === '7d') return { start: addDaysIso(anchorIso, -7), end: anchorIso };
+            if (presetId === '28d') return { start: addDaysIso(anchorIso, -28), end: anchorIso };
+            if (presetId === '30d') return { start: addDaysIso(anchorIso, -30), end: anchorIso };
+            if (presetId === '90d') return { start: addDaysIso(anchorIso, -90), end: anchorIso };
+            if (presetId === 'this_week') {
+                const start = new Date(anchor);
+                start.setDate(anchor.getDate() - anchor.getDay());
+                return { start: toIsoDate(start), end: anchorIso };
+            }
+            if (presetId === 'last_week') {
+                const end = new Date(anchor);
+                end.setDate(anchor.getDate() - anchor.getDay() - 1);
+                const start = new Date(end);
+                start.setDate(end.getDate() - 6);
+                return { start: toIsoDate(start), end: toIsoDate(end) };
+            }
+            if (presetId === 'this_month') {
+                const start = new Date(anchor.getFullYear(), anchor.getMonth(), 1);
+                return { start: toIsoDate(start), end: anchorIso };
+            }
+            if (presetId === 'last_month') {
+                const start = new Date(anchor.getFullYear(), anchor.getMonth() - 1, 1);
+                const end = new Date(anchor.getFullYear(), anchor.getMonth(), 0);
+                return { start: toIsoDate(start), end: toIsoDate(end) };
+            }
+            if (presetId === 'this_year') {
+                const start = new Date(anchor.getFullYear(), 0, 1);
+                return { start: toIsoDate(start), end: anchorIso };
+            }
+            return { start: tempStartDate, end: tempEndDate };
+        }
+
+        function buildInitialArchives() {
+            const baselineLocs = DEFAULT_LOCATIONS.map(l => ({
+                id: l.id, name: l.name, rating: l.prevRating, reviews: l.prevReviews, highlight: l.highlight, maps: l.maps
+            }));
+            const currentLocs = DEFAULT_LOCATIONS.map(l => ({
+                id: l.id, name: l.name, rating: l.newRating, reviews: l.newReviews, highlight: l.highlight, maps: l.maps
+            }));
+            return {
+                [DEFAULT_BASE_DATE]: { date: DEFAULT_BASE_DATE, note: "Tanggal Awal", locations: baselineLocs },
+                [DEFAULT_CURR_DATE]: { date: DEFAULT_CURR_DATE, note: "Tanggal Akhir", locations: currentLocs }
+            };
+        }
+
+        function syncLocationsFromSelectedDates() {
+            const resolvedEnd = resolveSnapshotForDate(selectedEndDate);
+            const resolvedStart = resolveSnapshotForDate(selectedStartDate);
+            if (!resolvedEnd || !resolvedEnd.snapshot) return;
+
+            const currSnap = resolvedEnd.snapshot;
+            const baseSnap = resolvedStart ? resolvedStart.snapshot : currSnap;
+
+            const baseMap = new Map();
+            if (baseSnap && Array.isArray(baseSnap.locations)) {
+                baseSnap.locations.forEach(item => baseMap.set(item.name.toLowerCase().trim(), item));
+            }
+
+            locationsData = currSnap.locations.map((currItem, idx) => {
+                const matchedBase = baseMap.get(currItem.name.toLowerCase().trim());
+                return {
+                    id: currItem.id || (idx + 1),
+                    name: currItem.name,
+                    prevRating: matchedBase ? Number(matchedBase.rating) : Number(currItem.rating),
+                    newRating: Number(currItem.rating),
+                    prevReviews: matchedBase ? Number(matchedBase.reviews) : Number(currItem.reviews),
+                    newReviews: Number(currItem.reviews),
+                    highlight: currItem.highlight || "Review Komplain Terkait Kendala Kiriman",
+                    maps: currItem.maps || ""
+                };
+            });
+
+            const baseFull = formatIndoDate(selectedStartDate, false);
+            const currFull = formatIndoDate(selectedEndDate, false);
+            const baseShort = formatIndoDate(selectedStartDate, true);
+            const currShort = formatIndoDate(selectedEndDate, true);
+
+            document.querySelectorAll('.label-base-date').forEach(el => el.textContent = baseFull);
+            document.querySelectorAll('.label-curr-date').forEach(el => el.textContent = currFull);
+            document.querySelectorAll('.label-base-short').forEach(el => el.textContent = baseShort);
+            document.querySelectorAll('.label-curr-short').forEach(el => el.textContent = currShort);
+
+            const presetObj = DATE_PRESETS.find(p => p.id === activePresetId);
+            document.getElementById('trigger-preset-badge').textContent = presetObj ? presetObj.label : 'Kustom';
+
+            const sortedKeys = Object.keys(dateArchives).sort();
+            document.getElementById('archive-count-badge').textContent = `${sortedKeys.length} Titik Arsip`;
+
+            const resNote = document.getElementById('archive-resolution-note');
+            if (resNote) {
+                if (!resolvedStart.exact || !resolvedEnd.exact) {
+                    resNote.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Arsip terpakai: <strong>${formatIndoDate(resolvedStart.matchedDate, true)}</strong> &ndash; <strong>${formatIndoDate(resolvedEnd.matchedDate, true)}</strong></span>`;
+                } else {
+                    resNote.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Data persis sesuai tanggal arsip</span>`;
+                }
+            }
+            renderArchiveModalList();
+        }
+
+        // =========================================================================
+        // 3. CUSTOM SPRING DATE PICKER (TANGGAL AWAL - TANGGAL AKHIR)
+        // =========================================================================
+        function toggleDateRangePicker(event) {
+            if (event) event.stopPropagation();
+            const popover = document.getElementById('custom-date-popover');
+            const trigger = document.getElementById('date-picker-trigger');
+            const chevron = document.getElementById('date-trigger-chevron');
+            const blurOverlay = document.getElementById('menu-blur-overlay');
+
+            closeHamburgerMenu(false);
+
+            trigger.classList.remove('animate-pill-tap');
+            void trigger.offsetWidth;
+            trigger.classList.add('animate-pill-tap');
+
+            if (popover.classList.contains('hidden')) {
+                tempStartDate = selectedStartDate;
+                tempEndDate = selectedEndDate;
+                tempPresetId = activePresetId;
+                calSelectionStep = 0;
+
+                const endDt = parseIsoDate(tempEndDate);
+                const leftDt = new Date(endDt.getFullYear(), endDt.getMonth() - 1, 1);
+                calViewYear = leftDt.getFullYear();
+                calViewMonth = leftDt.getMonth();
+
+                syncPickerInputsAndRender();
+
+                popover.classList.remove('hidden', 'animate-picker-spring');
+                void popover.offsetWidth;
+                popover.classList.add('animate-picker-spring');
+                chevron.style.transform = 'rotate(180deg)';
+
+                blurOverlay.classList.remove('opacity-0', 'pointer-events-none');
+                blurOverlay.classList.add('opacity-100', 'pointer-events-auto');
+            } else {
+                closeDateRangePicker();
+            }
+        }
+
+        function closeDateRangePicker() {
+            const popover = document.getElementById('custom-date-popover');
+            const chevron = document.getElementById('date-trigger-chevron');
+            const blurOverlay = document.getElementById('menu-blur-overlay');
+
+            if (popover && !popover.classList.contains('hidden')) {
+                popover.classList.add('hidden');
+                popover.classList.remove('animate-picker-spring');
+                if (chevron) chevron.style.transform = 'rotate(0deg)';
+                if (blurOverlay) {
+                    blurOverlay.classList.add('opacity-0', 'pointer-events-none');
+                    blurOverlay.classList.remove('opacity-100', 'pointer-events-auto');
+                }
+            }
+        }
+
+        function closeAllPopovers() {
+            closeHamburgerMenu(false);
+            closeDateRangePicker();
+        }
+
+        function selectDatePreset(presetId) {
+            tempPresetId = presetId;
+            calSelectionStep = 0;
+            if (presetId !== 'custom') {
+                const range = computePresetRange(presetId);
+                tempStartDate = range.start;
+                tempEndDate = range.end;
+                const endDt = parseIsoDate(tempEndDate);
+                const leftDt = new Date(endDt.getFullYear(), endDt.getMonth() - 1, 1);
+                calViewYear = leftDt.getFullYear();
+                calViewMonth = leftDt.getMonth();
+            }
+            syncPickerInputsAndRender();
+        }
+
+        function shiftCalendarMonths(delta) {
+            const moved = new Date(calViewYear, calViewMonth + delta, 1);
+            calViewYear = moved.getFullYear();
+            calViewMonth = moved.getMonth();
+            renderDualCalendars();
+        }
+
+        function handleCalendarDayClick(isoClicked, btnEl) {
+            tempPresetId = 'custom';
+            if (btnEl) {
+                btnEl.classList.remove('animate-day-pop');
+                void btnEl.offsetWidth;
+                btnEl.classList.add('animate-day-pop');
+            }
+
+            if (calSelectionStep === 0) {
+                tempStartDate = isoClicked;
+                tempEndDate = isoClicked;
+                calSelectionStep = 1;
+                document.getElementById('picker-selection-hint').textContent = 'Klik tanggal akhir...';
+            } else {
+                if (isoClicked < tempStartDate) {
+                    tempEndDate = tempStartDate;
+                    tempStartDate = isoClicked;
+                } else {
+                    tempEndDate = isoClicked;
+                }
+                calSelectionStep = 0;
+                document.getElementById('picker-selection-hint').textContent = 'Rentang siap — klik Update';
+            }
+            syncPickerInputsAndRender();
+        }
+
+        function handleManualDateInputInPicker() {
+            const s = document.getElementById('picker-input-start').value;
+            const e = document.getElementById('picker-input-end').value;
+            if (s && e) {
+                tempPresetId = 'custom';
+                if (s <= e) {
+                    tempStartDate = s;
+                    tempEndDate = e;
+                } else {
+                    tempStartDate = e;
+                    tempEndDate = s;
+                }
+                const endDt = parseIsoDate(tempEndDate);
+                const leftDt = new Date(endDt.getFullYear(), endDt.getMonth() - 1, 1);
+                calViewYear = leftDt.getFullYear();
+                calViewMonth = leftDt.getMonth();
+                syncPickerInputsAndRender();
+            }
+        }
+
+        function syncPickerInputsAndRender() {
+            document.getElementById('picker-input-start').value = tempStartDate;
+            document.getElementById('picker-input-end').value = tempEndDate;
+            renderPresetSidebar();
+            renderDualCalendars();
+        }
+
+        function renderPresetSidebar() {
+            const container = document.getElementById('preset-list-container');
+            if (!container) return;
+            container.innerHTML = DATE_PRESETS.map(p => {
+                const isActive = p.id === tempPresetId;
+                return `
+                    <button type="button" onclick="selectDatePreset('${p.id}')"
+                        class="px-3 py-1.5 rounded-xl text-left text-xs font-semibold flex items-center gap-2.5 transition shrink-0 cursor-pointer ${
+                            isActive
+                            ? 'mac-pill-active text-blue-600 dark:text-blue-300 font-extrabold animate-pill-tap'
+                            : 'text-theme-secondary hover:text-theme-primary hover:bg-white/40 dark:hover:bg-white/5'
+                        }">
+                        <span class="w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ${
+                            isActive ? 'border-blue-600 dark:border-blue-400' : 'border-slate-400'
+                        }">
+                            ${isActive ? '<span class="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>' : ''}
+                        </span>
+                        <span>${p.label}</span>
+                    </button>`;
+            }).join('');
+        }
+
+        function renderSingleMonthGrid(year, monthIndex, containerId) {
+            const grid = document.getElementById(containerId);
+            if (!grid) return;
+
+            const firstDayOfWeek = new Date(year, monthIndex, 1).getDay();
+            const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+            const todayIso = getTodayIsoString();
+
+            let html = '';
+            for (let i = 0; i < firstDayOfWeek; i++) {
+                html += `<div></div>`;
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const iso = `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const isStart = iso === tempStartDate;
+                const isEnd = iso === tempEndDate;
+                const isSelected = isStart || isEnd;
+                const isInRange = iso > tempStartDate && iso < tempEndDate;
+                const isSingleDayRange = isStart && isEnd;
+                const isToday = iso === todayIso;
+                const hasArchive = Boolean(dateArchives[iso]);
+
+                let cls = 'cal-day-btn text-theme-primary ';
+                if (isSelected) {
+                    cls += 'cal-day-selected ';
+                    if (isSingleDayRange) cls += 'cal-day-range-single ';
+                    else if (isStart) cls += 'cal-day-range-start ';
+                    else if (isEnd) cls += 'cal-day-range-end ';
+                } else if (isInRange) {
+                    cls += 'cal-day-in-range text-blue-800 dark:text-blue-200 ';
+                }
+                if (isToday && !isSelected) cls += 'cal-day-today ';
+
+                html += `
+                    <button type="button" onclick="handleCalendarDayClick('${iso}', this)" class="${cls}" title="${formatIndoDate(iso)}${hasArchive ? ' (Ada arsip data)' : ''}">
+                        <span>${day}</span>
+                        ${hasArchive ? '<span class="cal-archive-dot"></span>' : ''}
+                    </button>`;
+            }
+            grid.innerHTML = html;
+        }
+
+        function renderDualCalendars() {
+            const leftDate = new Date(calViewYear, calViewMonth, 1);
+            const rightDate = new Date(calViewYear, calViewMonth + 1, 1);
+
+            document.getElementById('cal-month-title-left').textContent = `${BULAN_FULL_ID[leftDate.getMonth()]} ${leftDate.getFullYear()}`;
+            document.getElementById('cal-month-title-right').textContent = `${BULAN_FULL_ID[rightDate.getMonth()]} ${rightDate.getFullYear()}`;
+
+            renderSingleMonthGrid(leftDate.getFullYear(), leftDate.getMonth(), 'cal-grid-left');
+            renderSingleMonthGrid(rightDate.getFullYear(), rightDate.getMonth(), 'cal-grid-right');
+        }
+
+        function cancelDateRangePicker() {
+            closeDateRangePicker();
+        }
+
+        function applyDateRangePicker() {
+            selectedStartDate = tempStartDate;
+            selectedEndDate = tempEndDate;
+            activePresetId = tempPresetId;
+
+            saveToStorage();
+            syncLocationsFromSelectedDates();
+            renderTable();
+            updateDashboardMetrics();
+            closeDateRangePicker();
+
+            showToast(`Periode diperbarui: ${formatIndoDate(selectedStartDate, true)} - ${formatIndoDate(selectedEndDate, true)}`, 'success');
+        }
+
+        // =========================================================================
+        // 4. ARSIP DATA PER TANGGAL (REKAM / IMPORT / BACKUP)
+        // =========================================================================
+        function persistActiveEditsToCurrentArchive() {
+            const resolved = resolveSnapshotForDate(selectedEndDate);
+            const targetKey = resolved ? resolved.matchedDate : selectedEndDate;
+            if (!dateArchives[targetKey]) return;
+
+            dateArchives[targetKey].locations = locationsData.map(loc => ({
+                id: loc.id, name: loc.name, rating: Number(loc.newRating), reviews: Number(loc.newReviews), highlight: loc.highlight, maps: loc.maps
+            }));
+            saveToStorage();
+        }
+
+        function openDateArchiveModal() {
+            const todayStr = getTodayIsoString();
+            document.getElementById('archive-custom-date-input').value = todayStr;
+            document.getElementById('import-archive-date-input').value = todayStr;
+            renderArchiveModalList();
+            const modal = document.getElementById('date-archive-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDateArchiveModal() {
+            const modal = document.getElementById('date-archive-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveCurrentDataToCustomDate() {
+            const dateVal = document.getElementById('archive-custom-date-input').value;
+            const noteVal = document.getElementById('archive-custom-note-input').value.trim();
+            if (!dateVal) { showToast('Pilih tanggal terlebih dahulu.', 'error'); return; }
+
+            dateArchives[dateVal] = {
+                date: dateVal,
+                note: noteVal || 'Snapshot Manual',
+                locations: locationsData.map(loc => ({
+                    id: loc.id, name: loc.name, rating: Number(loc.newRating), reviews: Number(loc.newReviews), highlight: loc.highlight, maps: loc.maps
+                }))
+            };
+
+            if (dateVal !== selectedEndDate) {
+                selectedStartDate = selectedEndDate;
+                selectedEndDate = dateVal;
+                activePresetId = 'custom';
+            }
+
+            document.getElementById('archive-custom-note-input').value = '';
+            saveToStorage();
+            syncLocationsFromSelectedDates();
+            renderTable();
+            updateDashboardMetrics();
+            showToast(`Snapshot berhasil direkam ke tanggal ${formatIndoDate(dateVal)}!`, 'success');
+        }
+
+        function triggerArchiveExcelImport() {
+            const dateVal = document.getElementById('import-archive-date-input').value;
+            if (!dateVal) { showToast('Pilih tanggal untuk file Excel yang akan di-import.', 'error'); return; }
+            document.getElementById('archive-excel-file-input').click();
+        }
+
+        function handleArchiveExcelUpload(event) {
+            const file = event.target.files[0];
+            const targetDate = document.getElementById('import-archive-date-input').value;
+            if (!file || !targetDate) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+                    const jsonRows = XLSX.utils.sheet_to_json(worksheet);
+
+                    const parsedLocs = [];
+                    jsonRows.forEach((row, idx) => {
+                        const nama = row["Nama Titik / Cabang"];
+                        if (!nama || nama === "RATA-RATA / TOTAL") return;
+                        parsedLocs.push({
+                            id: idx + 1,
+                            name: String(nama).trim(),
+                            rating: parseFloat(row["Rating Terkini"]) || parseFloat(row["Rating"]) || 0,
+                            reviews: parseInt(row["Jumlah Ulasan Terkini"] ?? row["Jumlah Ulasan"], 10) || 0,
+                            highlight: row["Highlight Ulasan"] || "Review Komplain Terkait Kendala Kiriman",
+                            maps: (row["Link Google Maps"] && row["Link Google Maps"] !== "-") ? row["Link Google Maps"] : ""
+                        });
+                    });
+
+                    if (parsedLocs.length > 0) {
+                        dateArchives[targetDate] = { date: targetDate, note: `Import Excel (${file.name.slice(0, 18)})`, locations: parsedLocs };
+                        if (targetDate > selectedEndDate) {
+                            selectedStartDate = selectedEndDate;
+                            selectedEndDate = targetDate;
+                        } else if (targetDate < selectedEndDate) {
+                            selectedStartDate = targetDate;
+                        }
+                        activePresetId = 'custom';
+                        saveToStorage();
+                        syncLocationsFromSelectedDates();
+                        renderTable();
+                        updateDashboardMetrics();
+                        showToast(`Excel berhasil disimpan ke tanggal ${formatIndoDate(targetDate)}!`, 'success');
+                    } else {
+                        showToast('Format kolom Excel tidak sesuai.', 'error');
+                    }
+                } catch (err) {
+                    showToast('Gagal membaca file Excel.', 'error');
+                }
+                event.target.value = '';
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function deleteArchiveDate(dateKey) {
+            const keys = Object.keys(dateArchives);
+            if (keys.length <= 1) { showToast('Minimal harus tersisa 1 tanggal di arsip.', 'error'); return; }
+            delete dateArchives[dateKey];
+            const remaining = Object.keys(dateArchives).sort();
+            if (selectedStartDate === dateKey) selectedStartDate = remaining[0];
+            if (selectedEndDate === dateKey) selectedEndDate = remaining[remaining.length - 1];
+            saveToStorage();
+            syncLocationsFromSelectedDates();
+            renderTable();
+            updateDashboardMetrics();
+            showToast(`Arsip tanggal ${formatIndoDate(dateKey)} dihapus.`, 'info');
+        }
+
+        function renderArchiveModalList() {
+            const container = document.getElementById('archive-dates-list');
+            if (!container) return;
+            const sortedDates = Object.keys(dateArchives).sort().reverse();
+            container.innerHTML = sortedDates.map(dt => {
+                const item = dateArchives[dt];
+                const avgR = item.locations.reduce((acc, l) => acc + Number(l.rating), 0) / (item.locations.length || 1);
+                const sumRev = item.locations.reduce((acc, l) => acc + Number(l.reviews), 0);
+                const isBase = dt === selectedStartDate;
+                const isCurr = dt === selectedEndDate;
+                return `
+                    <div class="flex items-center justify-between p-3 rounded-2xl mac-subcard">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-extrabold text-theme-primary">${formatIndoDate(dt)}</span>
+                                ${isBase ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/20 text-theme-secondary">Awal</span>' : ''}
+                                ${isCurr ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-600 dark:text-blue-300">Akhir</span>' : ''}
+                            </div>
+                            <p class="text-[11px] text-theme-secondary mt-0.5">${item.note || '-'} &bull; Rating: <strong>${avgR.toFixed(2)}</strong> &bull; Total Ulasan: <strong>${sumRev.toLocaleString('id-ID')}</strong></p>
+                        </div>
+                        <button onclick="deleteArchiveDate('${dt}')" class="w-7 h-7 rounded-lg hover:bg-rose-500/20 text-rose-500 flex items-center justify-center transition cursor-pointer" title="Hapus tanggal ini">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>`;
+            }).join('');
+        }
+
+        function exportAllArchivesJson() {
+            const blob = new Blob([JSON.stringify(dateArchives, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Arsip_Tanggal_Google_Review_JNE_Bandung_${getTodayIsoString()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File cadangan arsip (.json) berhasil diunduh!', 'success');
+        }
+
+        function importAllArchivesJson(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const keys = Object.keys(parsed).sort();
+                    if (keys.length > 0 && parsed[keys[0]].locations) {
+                        dateArchives = parsed;
+                        selectedStartDate = keys[0];
+                        selectedEndDate = keys[keys.length - 1];
+                        activePresetId = 'custom';
+                        saveToStorage();
+                        syncLocationsFromSelectedDates();
+                        renderTable();
+                        updateDashboardMetrics();
+                        showToast(`Berhasil memulihkan ${keys.length} arsip tanggal!`, 'success');
+                    } else {
+                        showToast('Format file arsip tidak valid.', 'error');
+                    }
+                } catch (err) {
+                    showToast('Gagal membaca file arsip JSON.', 'error');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        // =========================================================================
+        // 5. NAVIGASI TAB, HAMBURGER MENU & TEMA
+        // =========================================================================
+        function switchMainView(viewName) {
+            activeMainView = viewName;
+            const dashView = document.getElementById('view-dashboard');
+            const reviewsView = document.getElementById('view-reviews');
+            const inputView = document.getElementById('view-input');
+
+            const tabDash = document.getElementById('nav-tab-dashboard');
+            const tabReviews = document.getElementById('nav-tab-reviews');
+            const tabInput = document.getElementById('nav-tab-input');
+
+            const activeCls = 'px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold mac-pill-active transition flex items-center gap-1.5 shrink-0 animate-pill-tap';
+            const inactiveCls = 'px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold text-theme-secondary hover:text-theme-primary transition flex items-center gap-1.5 shrink-0';
+
+            dashView.classList.add('hidden');
+            reviewsView.classList.add('hidden');
+            inputView.classList.add('hidden');
+
+            tabDash.className = inactiveCls;
+            tabReviews.className = inactiveCls;
+            tabInput.className = inactiveCls;
+
+            if (viewName === 'input') {
+                inputView.classList.remove('hidden');
+                tabInput.className = activeCls;
+            } else if (viewName === 'reviews') {
+                reviewsView.classList.remove('hidden');
+                tabReviews.className = activeCls;
+                updateReviewsView();
+            } else {
+                dashView.classList.remove('hidden');
+                tabDash.className = activeCls;
+                updateDashboardMetrics();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function triggerButtonBounce(btn) {
+            btn.classList.remove('animate-ham-bounce');
+            void btn.offsetWidth;
+            btn.classList.add('animate-ham-bounce');
+        }
+
+        function toggleHamburgerMenu(event) {
+            if (event) event.stopPropagation();
+            const btn = document.getElementById('hamburger-btn');
+            const dropdown = document.getElementById('hamburger-dropdown');
+            const blurOverlay = document.getElementById('menu-blur-overlay');
+
+            closeDateRangePicker();
+            triggerButtonBounce(btn);
+
+            if (dropdown.classList.contains('hidden')) {
+                dropdown.classList.remove('hidden', 'animate-dropdown-bounce');
+                void dropdown.offsetWidth;
+                dropdown.classList.add('animate-dropdown-bounce');
+                btn.classList.add('is-open');
+                blurOverlay.classList.remove('opacity-0', 'pointer-events-none');
+                blurOverlay.classList.add('opacity-100', 'pointer-events-auto');
+            } else {
+                closeHamburgerMenu(false);
+            }
+        }
+
+        function closeHamburgerMenu(withBounce = true) {
+            const btn = document.getElementById('hamburger-btn');
+            const dropdown = document.getElementById('hamburger-dropdown');
+            const blurOverlay = document.getElementById('menu-blur-overlay');
+
+            if (dropdown && !dropdown.classList.contains('hidden')) {
+                if (withBounce && btn) triggerButtonBounce(btn);
+                dropdown.classList.add('hidden');
+                dropdown.classList.remove('animate-dropdown-bounce');
+                if (btn) btn.classList.remove('is-open');
+                if (blurOverlay) {
+                    blurOverlay.classList.add('opacity-0', 'pointer-events-none');
+                    blurOverlay.classList.remove('opacity-100', 'pointer-events-auto');
+                }
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') { closeAllPopovers(); closeDateArchiveModal(); }
+        });
+
+        function applyThemeUI(mode) {
+            currentTheme = mode;
+            const htmlEl = document.documentElement;
+            const lightBtn = document.getElementById('theme-light-btn');
+            const darkBtn = document.getElementById('theme-dark-btn');
+
+            if (mode === 'dark') {
+                htmlEl.classList.add('dark');
+                if (darkBtn) darkBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold mac-pill-active transition flex items-center gap-1';
+                if (lightBtn) lightBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-medium text-theme-secondary hover:text-theme-primary transition flex items-center gap-1';
+            } else {
+                htmlEl.classList.remove('dark');
+                if (lightBtn) lightBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold mac-pill-active transition flex items-center gap-1';
+                if (darkBtn) darkBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-medium text-theme-secondary hover:text-theme-primary transition flex items-center gap-1';
+            }
+        }
+
+        function setThemeMode(mode) {
+            applyThemeUI(mode);
+            localStorage.setItem(STORAGE_PREFIX + 'theme', mode);
+            updateDashboardMetrics();
+            if (activeMainView === 'reviews') updateReviewsView();
+        }
+
+        function getChartThemeTokens() {
+            const isDark = currentTheme === 'dark';
+            return {
+                gridColor: isDark ? 'rgba(255, 255, 255, 0.10)' : 'rgba(15, 23, 42, 0.10)',
+                tickColor: isDark ? '#E2E8F0' : '#1E293B',
+                labelColor: isDark ? '#F8FAFC' : '#0F172A',
+                lineColor: isDark ? '#38BDF8' : '#0A84FF',
+                lineFill: isDark ? 'rgba(56, 189, 248, 0.22)' : 'rgba(10, 132, 255, 0.16)',
+                doughnutBorder: isDark ? 'rgba(15, 23, 42, 0.65)' : 'rgba(255, 255, 255, 0.75)',
+                prevBarColor: isDark ? 'rgba(148, 163, 184, 0.55)' : 'rgba(100, 116, 139, 0.50)',
+                currBarColor: isDark ? 'rgba(56, 189, 248, 0.92)' : 'rgba(10, 132, 255, 0.90)'
+            };
+        }
+
+        // =========================================================================
+        // 6. INISIALISASI & KALKULASI KPI / GRAFIK
+        // =========================================================================
+        function initApp() {
+            const savedTheme = localStorage.getItem(STORAGE_PREFIX + 'theme') || 'light';
+            applyThemeUI(savedTheme);
+
+            const savedArchives = localStorage.getItem(STORAGE_PREFIX + 'archives');
+            const savedStart = localStorage.getItem(STORAGE_PREFIX + 'start_date');
+            const savedEnd = localStorage.getItem(STORAGE_PREFIX + 'end_date');
+            const savedPreset = localStorage.getItem(STORAGE_PREFIX + 'preset_id');
+            const savedTarget = localStorage.getItem(STORAGE_PREFIX + 'target');
+            const savedCustomLogo = localStorage.getItem(STORAGE_PREFIX + 'logo');
+
+            if (savedCustomLogo) {
+                const logoImg = document.getElementById('jne-header-logo');
+                const defaultSvg = document.getElementById('jne-default-svg');
+                logoImg.src = savedCustomLogo;
+                logoImg.classList.remove('hidden');
+                defaultSvg.classList.add('hidden');
+            }
+
+            dateArchives = savedArchives ? JSON.parse(savedArchives) : buildInitialArchives();
+            selectedStartDate = savedStart || DEFAULT_BASE_DATE;
+            selectedEndDate = savedEnd || DEFAULT_CURR_DATE;
+            activePresetId = savedPreset || '7d';
+
+            if (savedTarget) {
+                targetRating = parseFloat(savedTarget);
+                document.getElementById('target-rating-input').value = targetRating.toFixed(1);
+            }
+
+            Chart.register(ChartDataLabels);
+            syncLocationsFromSelectedDates();
+            renderTable();
+            updateDashboardMetrics();
+            updateReviewsView();
+        }
+
+        function saveToStorage() {
+            localStorage.setItem(STORAGE_PREFIX + 'archives', JSON.stringify(dateArchives));
+            localStorage.setItem(STORAGE_PREFIX + 'start_date', selectedStartDate);
+            localStorage.setItem(STORAGE_PREFIX + 'end_date', selectedEndDate);
+            localStorage.setItem(STORAGE_PREFIX + 'preset_id', activePresetId);
+            localStorage.setItem(STORAGE_PREFIX + 'target', targetRating.toString());
+        }
+
+        function handleCustomLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                const logoImg = document.getElementById('jne-header-logo');
+                const defaultSvg = document.getElementById('jne-default-svg');
+                logoImg.src = dataUrl;
+                logoImg.classList.remove('hidden');
+                defaultSvg.classList.add('hidden');
+                try {
+                    localStorage.setItem(STORAGE_PREFIX + 'logo', dataUrl);
+                    showToast('Logo JNE kustom berhasil dipasang & disimpan!', 'success');
+                } catch (err) {
+                    showToast('Logo berhasil dipasang.', 'info');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function calculateNeededFiveStars(currentRating, totalReviews, target) {
+            if (currentRating >= target) return 0;
+            if (target >= 5.0) return 999999;
+            return Math.max(1, Math.ceil((totalReviews * (target - currentRating)) / (5.0 - target)));
+        }
+
+        function calculateMetrics() {
+            const count = locationsData.length;
+            if (count === 0) {
+                return { count: 0, avgPrevRating: 0, avgNewRating: 0, avgDiff: 0, kpiPercentage: 0, sumPrevReviews: 0, sumNewReviews: 0, gapReviews: 0, aboveTargetCount: 0, belowTargetCount: 0, avgRatingDeficit: 0, cumulativePointsDeficit: 0, totalFiveStarsNeeded: 0 };
+            }
+
+            let sumPrevRating = 0, sumNewRating = 0, sumPrevReviews = 0, sumNewReviews = 0, aboveTargetCount = 0, belowTargetCount = 0, totalFiveStarsNeeded = 0;
+            locationsData.forEach(loc => {
+                sumPrevRating += Number(loc.prevRating);
+                sumNewRating += Number(loc.newRating);
+                sumPrevReviews += Number(loc.prevReviews);
+                sumNewReviews += Number(loc.newReviews);
+                if (loc.newRating >= targetRating) aboveTargetCount++;
+                else {
+                    belowTargetCount++;
+                    totalFiveStarsNeeded += calculateNeededFiveStars(loc.newRating, loc.newReviews, targetRating);
+                }
+            });
+
+            const avgPrevRating = sumPrevRating / count;
+            const avgNewRating = sumNewRating / count;
+            return {
+                count, avgPrevRating, avgNewRating,
+                avgDiff: avgNewRating - avgPrevRating,
+                kpiPercentage: (avgNewRating / targetRating) * 100,
+                sumPrevReviews, sumNewReviews,
+                gapReviews: sumNewReviews - sumPrevReviews,
+                aboveTargetCount, belowTargetCount,
+                avgRatingDeficit: Math.max(0, targetRating - avgNewRating),
+                cumulativePointsDeficit: Math.max(0, (targetRating * count) - sumNewRating),
+                totalFiveStarsNeeded
+            };
+        }
+
+        function updateDashboardMetrics() {
+            const metrics = calculateMetrics();
+            saveToStorage();
+
+            document.getElementById('header-branch-count').textContent = metrics.count;
+            document.getElementById('chart-branch-count').textContent = metrics.count;
+            document.querySelectorAll('.target-display').forEach(el => el.textContent = targetRating.toFixed(1));
+
+            document.getElementById('mini-avg-rating').textContent = metrics.avgNewRating.toFixed(2);
+            document.getElementById('mini-kpi-pct').textContent = `${metrics.kpiPercentage.toFixed(2)}%`;
+            document.getElementById('mini-total-reviews').textContent = metrics.sumNewReviews.toLocaleString('id-ID');
+            document.getElementById('mini-needed-5star').textContent = `+${metrics.totalFiveStarsNeeded.toLocaleString('id-ID')}`;
+
+            document.getElementById('kpi-avg-rating').textContent = metrics.avgNewRating.toFixed(2);
+            document.getElementById('kpi-prev-avg').textContent = metrics.avgPrevRating.toFixed(2);
+            const diffEl = document.getElementById('kpi-avg-diff');
+            diffEl.textContent = `${metrics.avgDiff >= 0 ? '+' : ''}${metrics.avgDiff.toFixed(2)}`;
+            diffEl.className = metrics.avgDiff >= 0
+                ? 'font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                : 'font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-300';
+
+            const kpiEl = document.getElementById('kpi-achievement');
+            const barEl = document.getElementById('kpi-progress-bar');
+            const statusTextEl = document.getElementById('kpi-status-text');
+            kpiEl.textContent = `${metrics.kpiPercentage.toFixed(2)}%`;
+            barEl.style.width = `${Math.min(100, metrics.kpiPercentage)}%`;
+
+            if (metrics.kpiPercentage >= 100) {
+                kpiEl.className = 'text-3xl font-extrabold text-emerald-500';
+                barEl.className = 'bg-emerald-500 h-2 rounded-full transition-all duration-500';
+                statusTextEl.textContent = 'Target KPI Tercapai (100%+)';
+                statusTextEl.className = 'font-bold text-emerald-600 dark:text-emerald-300';
+            } else if (metrics.kpiPercentage >= 75) {
+                kpiEl.className = 'text-3xl font-extrabold text-amber-500';
+                barEl.className = 'bg-amber-500 h-2 rounded-full transition-all duration-500';
+                statusTextEl.textContent = 'Mendekati Target (75-99%)';
+                statusTextEl.className = 'font-bold text-amber-600 dark:text-amber-300';
+            } else {
+                kpiEl.className = 'text-3xl font-extrabold text-rose-500';
+                barEl.className = 'bg-rose-500 h-2 rounded-full transition-all duration-500';
+                statusTextEl.textContent = 'Perlu Peningkatan (< 75%)';
+                statusTextEl.className = 'font-bold text-rose-600 dark:text-rose-300';
+            }
+
+            document.getElementById('kpi-total-reviews').textContent = metrics.sumNewReviews.toLocaleString('id-ID');
+            document.getElementById('kpi-prev-reviews').textContent = metrics.sumPrevReviews.toLocaleString('id-ID');
+            const gapEl = document.getElementById('kpi-gap-reviews');
+            gapEl.textContent = `${metrics.gapReviews >= 0 ? '+' : ''}${metrics.gapReviews} ulasan`;
+            gapEl.className = metrics.gapReviews >= 0
+                ? 'font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                : 'font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-300';
+
+            document.getElementById('kpi-above-target').textContent = metrics.aboveTargetCount;
+            document.getElementById('kpi-total-branches').textContent = `/ ${metrics.count} titik`;
+            document.getElementById('kpi-below-target').textContent = `${metrics.belowTargetCount} titik`;
+
+            const roadmapBadge = document.getElementById('target-roadmap-badge');
+            if (metrics.kpiPercentage >= 100) {
+                roadmapBadge.textContent = 'Target KPI 100% Sudah Tercapai!';
+                roadmapBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-400/35';
+            } else {
+                roadmapBadge.textContent = `Kurang ${(100 - metrics.kpiPercentage).toFixed(2)}% menuju KPI 100%`;
+                roadmapBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-400/35';
+            }
+
+            document.getElementById('sim-avg-deficit').textContent = `+${metrics.avgRatingDeficit.toFixed(2)}`;
+            document.getElementById('sim-cumulative-deficit').textContent = `+${metrics.cumulativePointsDeficit.toFixed(2)}`;
+            document.getElementById('sim-total-5star').textContent = `+${metrics.totalFiveStarsNeeded.toLocaleString('id-ID')}`;
+            document.getElementById('sim-below-count').textContent = metrics.belowTargetCount;
+
+            renderPriorityLists();
+            updateAutoAnalysisBox(metrics);
+            renderBranchChart();
+            renderTrendChart();
+            renderHighlightChart();
+            updateReviewsView();
+        }
+
+        function renderPriorityLists() {
+            const belowBranches = locationsData
+                .filter(l => l.newRating < targetRating)
+                .map(l => ({ ...l, deficit: targetRating - l.newRating, needed5: calculateNeededFiveStars(l.newRating, l.newReviews, targetRating) }));
+
+            const quickWins = [...belowBranches].sort((a, b) => a.needed5 - b.needed5).slice(0, 4);
+            const qwContainer = document.getElementById('quick-wins-list');
+            qwContainer.innerHTML = quickWins.length === 0
+                ? `<p class="text-xs text-emerald-500 font-semibold py-4 text-center">Semua titik sudah mencapai target!</p>`
+                : quickWins.map(item => `
+                    <div class="flex items-center justify-between p-2.5 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-xs">
+                        <div class="truncate pr-2">
+                            <p class="font-bold text-theme-primary truncate">${item.name}</p>
+                            <p class="text-[11px] text-theme-secondary">Rating: <strong class="text-amber-500">${item.newRating.toFixed(1)}</strong> (${item.newReviews} ulasan)</p>
+                        </div>
+                        <span class="shrink-0 px-2.5 py-1 rounded-xl bg-emerald-500 text-white font-bold text-[11px] shadow-2xs">+${item.needed5.toLocaleString('id-ID')} ★5</span>
+                    </div>`).join('');
+
+            const criticals = [...belowBranches].sort((a, b) => b.deficit - a.deficit).slice(0, 4);
+            const critContainer = document.getElementById('critical-priority-list');
+            critContainer.innerHTML = criticals.length === 0
+                ? `<p class="text-xs text-emerald-500 font-semibold py-4 text-center">Tidak ada titik kritis di bawah target.</p>`
+                : criticals.map(item => `
+                    <div class="flex items-center justify-between p-2.5 rounded-2xl bg-rose-500/15 border border-rose-400/30 text-xs">
+                        <div class="truncate pr-2">
+                            <p class="font-bold text-theme-primary truncate">${item.name}</p>
+                            <p class="text-[11px] text-theme-secondary">Rating: <strong class="text-rose-500">${item.newRating.toFixed(1)}</strong> (Kurang ${item.deficit.toFixed(1)} poin)</p>
+                        </div>
+                        <span class="shrink-0 px-2.5 py-1 rounded-xl bg-rose-500 text-white font-bold text-[11px] shadow-2xs">+${item.needed5.toLocaleString('id-ID')} ★5</span>
+                    </div>`).join('');
+        }
+
+        function setReviewChartSort(mode) {
+            reviewChartSortMode = mode;
+            ['gap', 'total', 'default'].forEach(m => {
+                const btn = document.getElementById(`rev-sort-${m}-btn`);
+                btn.className = m === mode
+                    ? 'px-2.5 py-1 text-xs font-semibold rounded-lg mac-pill-active transition'
+                    : 'px-2.5 py-1 text-xs font-medium rounded-lg text-theme-secondary hover:text-theme-primary transition';
+            });
+            renderReviewsCharts();
+        }
+
+        function updateReviewsView() {
+            const metrics = calculateMetrics();
+            const growthPct = metrics.sumPrevReviews > 0 ? ((metrics.gapReviews / metrics.sumPrevReviews) * 100) : 0;
+
+            document.getElementById('rev-kpi-prev').textContent = metrics.sumPrevReviews.toLocaleString('id-ID');
+            document.getElementById('rev-kpi-curr').textContent = metrics.sumNewReviews.toLocaleString('id-ID');
+
+            const revGapEl = document.getElementById('rev-kpi-gap');
+            revGapEl.textContent = `${metrics.gapReviews >= 0 ? '+' : ''}${metrics.gapReviews.toLocaleString('id-ID')}`;
+            revGapEl.className = metrics.gapReviews >= 0 ? 'text-3xl font-extrabold text-emerald-500' : 'text-3xl font-extrabold text-rose-500';
+
+            const revPctEl = document.getElementById('rev-kpi-pct');
+            revPctEl.textContent = `${growthPct >= 0 ? '+' : ''}${growthPct.toFixed(2)}%`;
+            revPctEl.className = growthPct >= 0
+                ? 'text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                : 'text-xs font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-300';
+
+            const branchesWithGain = locationsData.filter(l => (l.newReviews - l.prevReviews) > 0);
+            document.getElementById('rev-kpi-active-branches').textContent = branchesWithGain.length;
+            document.getElementById('rev-kpi-total-branches').textContent = `/ ${metrics.count} titik`;
+
+            const sortedGain = [...locationsData].sort((a, b) => (b.newReviews - b.prevReviews) - (a.newReviews - a.prevReviews));
+            const topBranch = sortedGain[0];
+            const topGainVal = topBranch ? (topBranch.newReviews - topBranch.prevReviews) : 0;
+            document.getElementById('rev-kpi-top-branch').textContent = topGainVal > 0 ? `Terbanyak: ${topBranch.name} (+${topGainVal})` : 'Belum ada pertambahan ulasan baru';
+            document.getElementById('rev-gap-summary-badge').textContent = `Total GAP: ${metrics.gapReviews >= 0 ? '+' : ''}${metrics.gapReviews.toLocaleString('id-ID')} Ulasan`;
+
+            renderReviewsCharts();
+        }
+
+        function renderReviewsCharts() {
+            const tokens = getChartThemeTokens();
+            const onlyChanged = document.getElementById('rev-only-changed-cb')?.checked || false;
+            const baseLabelShort = formatIndoDate(selectedStartDate, true);
+            const currLabelShort = formatIndoDate(selectedEndDate, true);
+
+            let dataList = locationsData.map(loc => ({ ...loc, gap: Number(loc.newReviews) - Number(loc.prevReviews) }));
+            if (onlyChanged) dataList = dataList.filter(d => d.gap !== 0);
+            if (reviewChartSortMode === 'gap') dataList.sort((a, b) => b.gap - a.gap || b.newReviews - a.newReviews);
+            else if (reviewChartSortMode === 'total') dataList.sort((a, b) => b.newReviews - a.newReviews);
+
+            const labels = dataList.map(d => d.name.replace(/^JNE\s+/i, ''));
+            const prevValues = dataList.map(d => Number(d.prevReviews));
+            const currValues = dataList.map(d => Number(d.newReviews));
+            const gapValues = dataList.map(d => d.gap);
+
+            const ctxH2H = document.getElementById('headToHeadReviewChart').getContext('2d');
+            if (headToHeadReviewChartInstance) headToHeadReviewChartInstance.destroy();
+
+            headToHeadReviewChartInstance = new Chart(ctxH2H, {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [
+                        { label: baseLabelShort, data: prevValues, backgroundColor: tokens.prevBarColor, borderRadius: { topLeft: 5, topRight: 5 }, barPercentage: 0.85, categoryPercentage: 0.78 },
+                        { label: currLabelShort, data: currValues, backgroundColor: tokens.currBarColor, borderRadius: { topLeft: 5, topRight: 5 }, barPercentage: 0.85, categoryPercentage: 0.78 }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    layout: { padding: { top: 22, right: 12, left: 4 } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: tokens.gridColor }, ticks: { color: tokens.tickColor, font: { size: 11, family: 'Inter' }, callback: (v) => v.toLocaleString('id-ID') } },
+                        x: { grid: { display: false }, ticks: { color: tokens.tickColor, font: { size: 10, weight: '600', family: 'Inter' }, maxRotation: 42, minRotation: 42, autoSkip: false } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.92)', cornerRadius: 10,
+                            callbacks: { afterBody: (contexts) => { const item = dataList[contexts[0].dataIndex]; return `Pertambahan (GAP): ${item.gap > 0 ? '+' : ''}${item.gap} ulasan`; } }
+                        },
+                        datalabels: {
+                            display: (ctx) => ctx.datasetIndex === 1 && dataList.length <= 18,
+                            anchor: 'end', align: 'top', offset: 2, color: tokens.labelColor,
+                            font: { size: 9, weight: 'bold', family: 'Inter' }, formatter: (val) => val.toLocaleString('id-ID')
+                        }
+                    }
+                }
+            });
+
+            const ctxGap = document.getElementById('gapDeltaReviewChart').getContext('2d');
+            if (gapDeltaReviewChartInstance) gapDeltaReviewChartInstance.destroy();
+
+            gapDeltaReviewChartInstance = new Chart(ctxGap, {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: 'GAP Pertambahan Ulasan', data: gapValues,
+                        backgroundColor: gapValues.map(g => g > 0 ? 'rgba(16, 185, 129, 0.90)' : (g < 0 ? 'rgba(244, 63, 94, 0.90)' : 'rgba(148, 163, 184, 0.35)')),
+                        borderRadius: 6, barPercentage: 0.68, categoryPercentage: 0.85
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    layout: { padding: { top: 24, right: 12, left: 4 } },
+                    scales: {
+                        y: { grid: { color: tokens.gridColor }, ticks: { stepSize: 1, color: tokens.tickColor, font: { size: 11, family: 'Inter' }, callback: (v) => (v > 0 ? `+${v}` : v) } },
+                        x: { grid: { display: false }, ticks: { color: tokens.tickColor, font: { size: 10, weight: '600', family: 'Inter' }, maxRotation: 42, minRotation: 42, autoSkip: false } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.92)', cornerRadius: 10,
+                            callbacks: { label: (ctx) => { const item = dataList[ctx.dataIndex]; return `GAP: ${item.gap > 0 ? '+' : ''}${item.gap} ulasan (${item.prevReviews.toLocaleString('id-ID')} → ${item.newReviews.toLocaleString('id-ID')})`; } }
+                        },
+                        datalabels: {
+                            anchor: 'end', align: (ctx) => ctx.dataset.data[ctx.dataIndex] < 0 ? 'bottom' : 'top',
+                            offset: 2, color: tokens.labelColor, font: { size: 10, weight: 'bold', family: 'Inter' },
+                            formatter: (val) => val > 0 ? `+${val}` : (val < 0 ? `${val}` : '0')
+                        }
+                    }
+                }
+            });
+        }
+
+        function generateAnalysisText(metrics) {
+            const baseDateStr = formatIndoDate(selectedStartDate);
+            const currDateStr = formatIndoDate(selectedEndDate);
+            const sortedByGap = [...locationsData].sort((a, b) => (b.newReviews - b.prevReviews) - (a.newReviews - a.prevReviews));
+            const topGapBranches = sortedByGap.filter(b => (b.newReviews - b.prevReviews) > 0).slice(0, 3);
+            const topGapStr = topGapBranches.length > 0 ? topGapBranches.map(b => `${b.name} (+${b.newReviews - b.prevReviews})`).join(', ') : 'Belum ada penambahan ulasan baru';
+            const sortedByRating = [...locationsData].sort((a, b) => b.newRating - a.newRating);
+            const highestBranch = sortedByRating[0];
+            const lowestBranch = sortedByRating[sortedByRating.length - 1];
+            const complaintCount = locationsData.filter(l => l.highlight.toLowerCase().includes('komplain')).length;
+
+            return [
+                `• Pencapaian KPI Google Review KCU Bandung per ${currDateStr} berada di angka ${metrics.kpiPercentage.toFixed(2)}% (Rata-rata rating ${metrics.avgNewRating.toFixed(2)} dari target ${targetRating.toFixed(1)}).`,
+                `• Target yang harus dicapai: butuh kenaikan rata-rata +${metrics.avgRatingDeficit.toFixed(2)} poin (+${metrics.cumulativePointsDeficit.toFixed(2)} poin kumulatif) atau sekitar +${metrics.totalFiveStarsNeeded.toLocaleString('id-ID')} ulasan bintang 5 di ${metrics.belowTargetCount} cabang di bawah target.`,
+                `• Total ulasan terkumpul sebanyak ${metrics.sumNewReviews.toLocaleString('id-ID')} ulasan dengan pertumbuhan ${metrics.gapReviews >= 0 ? '+' : ''}${metrics.gapReviews} ulasan pada periode ${baseDateStr} - ${currDateStr} (terbanyak di: ${topGapStr}).`,
+                `• Sebanyak ${metrics.aboveTargetCount} dari ${metrics.count} titik sudah mencapai/melampaui target (>= ${targetRating.toFixed(1)}), tertinggi di ${highestBranch.name} (${highestBranch.newRating.toFixed(1)}) dan terendah di ${lowestBranch.name} (${lowestBranch.newRating.toFixed(1)}).`,
+                `• Mayoritas catatan ulasan pada ${complaintCount} titik masih didominasi komplain terkait kendala kiriman & kurir sehingga perlu percepatan SLA pengiriman.`
+            ];
+        }
+
+        function updateAutoAnalysisBox(metrics) {
+            document.getElementById('auto-analysis-preview').innerHTML = generateAnalysisText(metrics).map(line => `<p>${line}</p>`).join('');
+        }
+
+        function copySummaryReport() {
+            const metrics = calculateMetrics();
+            const fullText = `LAPORAN INDIKATOR GOOGLE REVIEW JNE KCU BANDUNG\nPeriode: ${formatIndoDate(selectedStartDate)} - ${formatIndoDate(selectedEndDate)}\nRata-rata Rating: ${metrics.avgNewRating.toFixed(2)} | Target: ${targetRating.toFixed(1)} | Pencapaian KPI: ${metrics.kpiPercentage.toFixed(2)}%\nDefisit Rating: +${metrics.avgRatingDeficit.toFixed(2)} poin | Estimasi Tambahan Bintang 5: +${metrics.totalFiveStarsNeeded.toLocaleString('id-ID')} ulasan\nTotal Ulasan: ${metrics.sumNewReviews.toLocaleString('id-ID')} (GAP: ${metrics.gapReviews >= 0 ? '+' : ''}${metrics.gapReviews})\n\nHASIL ANALISA & TARGET:\n` + generateAnalysisText(metrics).join('\n');
+            const textArea = document.createElement('textarea');
+            textArea.value = fullText;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try { document.execCommand('copy'); showToast('Ringkasan laporan periode terpilih berhasil disalin!', 'success'); }
+            catch (err) { showToast('Gagal menyalin teks.', 'error'); }
+            document.body.removeChild(textArea);
+        }
+
+        function setChartSort(mode) {
+            chartSortMode = mode;
+            ['desc', 'asc', 'default'].forEach(m => {
+                const btn = document.getElementById(`sort-${m}-btn`);
+                btn.className = m === mode
+                    ? 'px-2.5 py-1 text-xs font-semibold rounded-lg mac-pill-active transition'
+                    : 'px-2.5 py-1 text-xs font-medium rounded-lg text-theme-secondary hover:text-theme-primary transition';
+            });
+            renderBranchChart();
+        }
+
+        function renderBranchChart() {
+            const ctx = document.getElementById('branchRatingChart').getContext('2d');
+            const tokens = getChartThemeTokens();
+            let chartData = [...locationsData];
+            if (chartSortMode === 'desc') chartData.sort((a, b) => b.newRating - a.newRating);
+            else if (chartSortMode === 'asc') chartData.sort((a, b) => a.newRating - b.newRating);
+
+            const labels = chartData.map(d => d.name.replace(/^JNE\s+/i, ''));
+            const values = chartData.map(d => Number(d.newRating));
+            const bgColors = values.map(v => v >= targetRating ? 'rgba(16, 185, 129, 0.90)' : (v >= 2.5 ? 'rgba(251, 191, 36, 0.90)' : 'rgba(244, 63, 94, 0.90)'));
+
+            if (branchChartInstance) branchChartInstance.destroy();
+            branchChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: { labels, datasets: [{ label: 'Rating Terkini', data: values, backgroundColor: bgColors, borderRadius: { topLeft: 6, topRight: 6 }, barPercentage: 0.72, categoryPercentage: 0.85 }] },
+                options: {
+                    indexAxis: 'x', responsive: true, maintainAspectRatio: false,
+                    layout: { padding: { top: 24, right: 12, left: 4 } },
+                    scales: {
+                        y: { min: 0, max: 5.0, grid: { color: tokens.gridColor }, ticks: { stepSize: 0.5, color: tokens.tickColor, font: { size: 11, family: 'Inter' } } },
+                        x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600', family: 'Inter' }, color: tokens.tickColor, maxRotation: 42, minRotation: 42, autoSkip: false } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.92)', cornerRadius: 10,
+                            callbacks: {
+                                label: (context) => {
+                                    const item = chartData[context.dataIndex];
+                                    const needed = calculateNeededFiveStars(item.newRating, item.newReviews, targetRating);
+                                    return `Rating: ${item.newRating.toFixed(1)} (${item.newReviews.toLocaleString('id-ID')} ulasan)${needed > 0 ? ` | butuh +${needed.toLocaleString('id-ID')} ★5` : ' | Capai Target ✓'}`;
+                                }
+                            }
+                        },
+                        datalabels: { anchor: 'end', align: 'top', offset: 2, color: tokens.labelColor, font: { weight: 'bold', size: 10, family: 'Inter' }, formatter: (val) => val.toFixed(1) },
+                        annotation: {
+                            annotations: {
+                                targetLine: {
+                                    type: 'line', yMin: targetRating, yMax: targetRating, borderColor: '#FF3B30', borderWidth: 2, borderDash: [6, 4],
+                                    label: { display: true, content: `Target ${targetRating.toFixed(1)}`, position: 'end', backgroundColor: '#FF3B30', color: '#FFFFFF', font: { size: 10, weight: 'bold', family: 'Inter' }, padding: 4, borderRadius: 6 }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderTrendChart() {
+            const ctx = document.getElementById('trendKpiChart').getContext('2d');
+            const tokens = getChartThemeTokens();
+            const archivePoints = Object.keys(dateArchives).sort().map(dt => {
+                const locs = dateArchives[dt].locations || [];
+                const avg = locs.reduce((s, l) => s + Number(l.rating), 0) / (locs.length || 1);
+                return { label: formatIndoDate(dt, true), kpi: Number(((avg / targetRating) * 100).toFixed(2)) };
+            });
+
+            const combined = [...BASE_2026_TREND, ...archivePoints];
+            const labels = combined.map(t => t.label);
+            const values = combined.map(t => t.kpi);
+
+            if (trendChartInstance) trendChartInstance.destroy();
+            trendChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: 'Pencapaian KPI (%)', data: values, borderColor: tokens.lineColor, backgroundColor: tokens.lineFill, borderWidth: 2.5,
+                        pointBackgroundColor: values.map((_, idx) => idx === values.length - 1 ? '#FF3B30' : tokens.lineColor),
+                        pointBorderColor: '#FFFFFF', pointBorderWidth: 2, pointRadius: values.map((_, idx) => idx === values.length - 1 ? 6 : 4),
+                        fill: true, tension: 0.35
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    layout: { padding: { top: 22, right: 16, left: 8 } },
+                    scales: {
+                        y: { min: 60, max: 110, grid: { color: tokens.gridColor }, ticks: { color: tokens.tickColor, callback: (val) => val + '%', font: { size: 10, family: 'Inter' } } },
+                        x: { grid: { display: false }, ticks: { color: tokens.tickColor, font: { size: 10, family: 'Inter' } } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        datalabels: { align: 'top', offset: 4, color: tokens.labelColor, font: { size: 10, weight: 'bold', family: 'Inter' }, formatter: (val) => val.toFixed(1) + '%' },
+                        annotation: {
+                            annotations: {
+                                kpi100Line: { type: 'line', yMin: 100, yMax: 100, borderColor: '#10B981', borderWidth: 1.5, borderDash: [4, 4], label: { display: true, content: 'Target 100%', position: 'end', backgroundColor: 'rgba(16, 185, 129, 0.9)', font: { size: 9 } } }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderHighlightChart() {
+            const ctx = document.getElementById('highlightCategoryChart').getContext('2d');
+            const tokens = getChartThemeTokens();
+            const categories = { 'Kendala Kiriman': 0, 'Kiriman Belum Terkirim': 0, 'Kendala Kurir': 0, 'Kendala Pelayanan': 0, 'Layanan & Fasilitas Baik': 0 };
+
+            locationsData.forEach(loc => {
+                const h = loc.highlight.toLowerCase();
+                if (h.includes('belum terkirim')) categories['Kiriman Belum Terkirim']++;
+                else if (h.includes('kendala kiriman')) categories['Kendala Kiriman']++;
+                else if (h.includes('kurir')) categories['Kendala Kurir']++;
+                else if (h.includes('pelayanan')) categories['Kendala Pelayanan']++;
+                else categories['Layanan & Fasilitas Baik']++;
+            });
+
+            if (highlightChartInstance) highlightChartInstance.destroy();
+            highlightChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(categories),
+                    datasets: [{ data: Object.values(categories), backgroundColor: ['#F59E0B', '#FF3B30', '#8B5CF6', '#06B6D4', '#10B981'], borderWidth: 2, borderColor: tokens.doughnutBorder }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, cutout: '60%',
+                    plugins: {
+                        legend: { position: 'right', labels: { boxWidth: 12, padding: 10, font: { size: 11, weight: '600', family: 'Inter' }, color: tokens.tickColor } },
+                        datalabels: { color: '#FFFFFF', font: { weight: 'bold', size: 11, family: 'Inter' }, formatter: (value) => value > 0 ? value : '' }
+                    }
+                }
+            });
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('locations-table-body');
+            const searchQuery = document.getElementById('search-input').value.toLowerCase();
+            const statusFilter = document.getElementById('status-filter').value;
+            tbody.innerHTML = '';
+
+            locationsData.forEach((loc, index) => {
+                const matchesSearch = loc.name.toLowerCase().includes(searchQuery) || loc.highlight.toLowerCase().includes(searchQuery);
+                let matchesStatus = true;
+                if (statusFilter === 'above') matchesStatus = loc.newRating >= targetRating;
+                if (statusFilter === 'below') matchesStatus = loc.newRating < targetRating;
+                if (statusFilter === 'critical') matchesStatus = loc.newRating < 2.5;
+                if (!matchesSearch || !matchesStatus) return;
+
+                const ratingDiff = loc.newRating - loc.prevRating;
+                const reviewGap = loc.newReviews - loc.prevReviews;
+                const needed5Stars = calculateNeededFiveStars(loc.newRating, loc.newReviews, targetRating);
+
+                let ratingBadge = `<span class="text-theme-muted font-semibold">0.0</span>`;
+                if (ratingDiff > 0.001) ratingBadge = `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold">+${ratingDiff.toFixed(1)}</span>`;
+                else if (ratingDiff < -0.001) ratingBadge = `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-rose-500/20 text-rose-700 dark:text-rose-300 font-bold">${ratingDiff.toFixed(1)}</span>`;
+
+                const targetStarBadge = needed5Stars > 0
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 font-bold border border-amber-400/35">+${needed5Stars.toLocaleString('id-ID')} ★5</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-400/30"><i class="fa-solid fa-check text-[10px]"></i> Capai</span>`;
+
+                let gapBadge = `<span class="text-theme-muted font-semibold">0</span>`;
+                if (reviewGap > 0) gapBadge = `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold">+${reviewGap}</span>`;
+                else if (reviewGap < 0) gapBadge = `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-rose-500/20 text-rose-700 dark:text-rose-300 font-bold">${reviewGap}</span>`;
+
+                const ratingInputBorder = loc.newRating >= targetRating
+                    ? 'border-emerald-400/60 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'
+                    : (loc.newRating < 2.5 ? 'border-rose-400/60 bg-rose-500/15 text-rose-800 dark:text-rose-300' : 'border-amber-400/60 bg-amber-500/15 text-amber-800 dark:text-amber-300');
+
+                const tr = document.createElement('tr');
+                tr.className = 'mac-table-row transition-colors';
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 text-center font-semibold text-theme-muted">${index + 1}</td>
+                    <td class="py-2.5 px-3 font-bold text-theme-primary">${loc.name}</td>
+                    <td class="py-2.5 px-2 text-center">${loc.maps ? `<a href="${loc.maps}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-500/20 hover:bg-blue-500 text-blue-700 dark:text-blue-300 hover:text-white transition" title="Buka Google Maps ${loc.name}"><i class="fa-solid fa-map-location-dot text-xs"></i></a>` : '<span class="text-theme-muted">-</span>'}</td>
+                    <td class="py-2.5 px-3 text-center text-theme-secondary font-semibold">${loc.prevRating.toFixed(1)}</td>
+                    <td class="py-2.5 px-3 text-center"><input type="number" step="0.1" min="1.0" max="5.0" value="${loc.newRating.toFixed(1)}" onchange="handleRatingChange(${loc.id}, this.value)" class="w-16 text-center font-extrabold py-1 px-1.5 rounded-lg border ${ratingInputBorder} focus:outline-none focus:ring-2 focus:ring-blue-500"></td>
+                    <td class="py-2.5 px-2 text-center">${ratingBadge}</td>
+                    <td class="py-2.5 px-3 text-center">${targetStarBadge}</td>
+                    <td class="py-2.5 px-3 text-center text-theme-secondary font-semibold">${loc.prevReviews.toLocaleString('id-ID')}</td>
+                    <td class="py-2.5 px-3 text-center"><div class="inline-flex items-center gap-1"><input type="number" min="0" value="${loc.newReviews}" onchange="handleReviewsChange(${loc.id}, this.value)" class="w-20 text-center font-extrabold py-1 px-1.5 rounded-lg mac-input"><button onclick="incrementReview(${loc.id})" class="px-1.5 py-1 bg-emerald-500/20 hover:bg-emerald-500 text-emerald-700 dark:text-emerald-300 hover:text-white rounded-lg text-[11px] font-bold transition" title="Tambah +1 ulasan">+1</button></div></td>
+                    <td class="py-2.5 px-2 text-center">${gapBadge}</td>
+                    <td class="py-2.5 px-3"><select onchange="handleHighlightChange(${loc.id}, this.value)" class="w-full text-[11px] font-medium py-1 px-2 rounded-lg mac-input">${HIGHLIGHT_OPTIONS.map(opt => `<option value="${opt}" ${loc.highlight === opt ? 'selected' : ''}>${opt}</option>`).join('')}${!HIGHLIGHT_OPTIONS.includes(loc.highlight) ? `<option value="${loc.highlight}" selected>${loc.highlight}</option>` : ''}</select></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterTable() { renderTable(); }
+
+        function handleRatingChange(id, rawValue) {
+            let val = parseFloat(rawValue);
+            if (isNaN(val)) val = 1.0;
+            const loc = locationsData.find(l => l.id === id);
+            if (loc) { loc.newRating = Number(Math.max(1.0, Math.min(5.0, val)).toFixed(1)); persistActiveEditsToCurrentArchive(); renderTable(); updateDashboardMetrics(); }
+        }
+
+        function handleReviewsChange(id, rawValue) {
+            let val = parseInt(rawValue, 10);
+            if (isNaN(val) || val < 0) val = 0;
+            const loc = locationsData.find(l => l.id === id);
+            if (loc) { loc.newReviews = val; persistActiveEditsToCurrentArchive(); renderTable(); updateDashboardMetrics(); }
+        }
+
+        function incrementReview(id) {
+            const loc = locationsData.find(l => l.id === id);
+            if (loc) { loc.newReviews += 1; persistActiveEditsToCurrentArchive(); renderTable(); updateDashboardMetrics(); }
+        }
+
+        function handleHighlightChange(id, newHighlight) {
+            const loc = locationsData.find(l => l.id === id);
+            if (loc) { loc.highlight = newHighlight; persistActiveEditsToCurrentArchive(); updateDashboardMetrics(); }
+        }
+
+        function updateTargetRating(rawValue) {
+            let val = parseFloat(rawValue);
+            if (isNaN(val) || val < 1 || val > 4.9) val = 3.5;
+            targetRating = Number(val.toFixed(1));
+            document.getElementById('target-rating-input').value = targetRating.toFixed(1);
+            renderTable();
+            updateDashboardMetrics();
+            showToast(`Target KPI diubah menjadi ${targetRating.toFixed(1)}`, 'info');
+        }
+
+        function confirmResetDefault() {
+            openConfirmModal('Reset Arsip ke Data Awal?', 'Seluruh arsip tanggal akan dikembalikan ke 2 titik awal (17 Nov 2026 & 24 Nov 2026).', () => {
+                dateArchives = buildInitialArchives();
+                selectedStartDate = DEFAULT_BASE_DATE;
+                selectedEndDate = DEFAULT_CURR_DATE;
+                activePresetId = '7d';
+                targetRating = 3.5;
+                document.getElementById('target-rating-input').value = '3.5';
+                saveToStorage();
+                syncLocationsFromSelectedDates();
+                renderTable();
+                updateDashboardMetrics();
+                showToast('Arsip dikembalikan ke data awal.', 'info');
+            });
+        }
+
+        function openAddLocationModal() { const m = document.getElementById('add-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function closeAddLocationModal() { const m = document.getElementById('add-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+        function handleAddLocation(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-loc-name').value.trim();
+            const maps = document.getElementById('new-loc-maps').value.trim();
+            const rating = parseFloat(document.getElementById('new-loc-rating').value);
+            const reviews = parseInt(document.getElementById('new-loc-reviews').value, 10);
+            const highlight = document.getElementById('new-loc-highlight').value;
+            const newId = locationsData.length > 0 ? Math.max(...locationsData.map(l => l.id)) + 1 : 1;
+
+            locationsData.push({ id: newId, name, prevRating: rating, newRating: rating, prevReviews: reviews, newReviews: reviews, highlight, maps });
+            persistActiveEditsToCurrentArchive();
+            document.getElementById('add-location-form').reset();
+            closeAddLocationModal();
+            renderTable();
+            updateDashboardMetrics();
+            showToast(`Titik "${name}" berhasil ditambahkan!`, 'success');
+        }
+
+        let currentConfirmCallback = null;
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            currentConfirmCallback = onConfirm;
+            const m = document.getElementById('confirm-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeConfirmModal() {
+            const m = document.getElementById('confirm-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+            currentConfirmCallback = null;
+        }
+        document.getElementById('confirm-yes-btn').addEventListener('click', () => { if (currentConfirmCallback) currentConfirmCallback(); closeConfirmModal(); });
+
+        function importFromExcel(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const workbook = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+                    const jsonRows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
+                    const importedLocs = [];
+                    jsonRows.forEach((row, idx) => {
+                        const nama = row["Nama Titik / Cabang"];
+                        if (!nama || nama === "RATA-RATA / TOTAL") return;
+                        importedLocs.push({
+                            id: idx + 1, name: String(nama).trim(),
+                            rating: parseFloat(row["Rating Terkini"]) || 0,
+                            reviews: parseInt(row["Jumlah Ulasan Terkini"], 10) || 0,
+                            highlight: row["Highlight Ulasan"] || "Review Komplain Terkait Kendala Kiriman",
+                            maps: (row["Link Google Maps"] && row["Link Google Maps"] !== "-") ? row["Link Google Maps"] : ""
+                        });
+                    });
+
+                    if (importedLocs.length > 0) {
+                        const todayStr = getTodayIsoString();
+                        dateArchives[todayStr] = { date: todayStr, note: "Import Maps Terkini", locations: importedLocs };
+                        if (todayStr !== selectedEndDate) { selectedStartDate = selectedEndDate; selectedEndDate = todayStr; activePresetId = 'custom'; }
+                        saveToStorage();
+                        syncLocationsFromSelectedDates();
+                        renderTable();
+                        updateDashboardMetrics();
+                        showToast(`Berhasil memuat ${importedLocs.length} cabang ke tanggal ${formatIndoDate(todayStr)}!`, 'success');
+                    } else {
+                        showToast('Format kolom Excel tidak sesuai dengan template export.', 'error');
+                    }
+                } catch (err) {
+                    showToast('Gagal membaca file Excel. Pastikan format .xlsx valid.', 'error');
+                }
+                event.target.value = '';
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function exportToExcel() {
+            const metrics = calculateMetrics();
+            const baseShort = formatIndoDate(selectedStartDate, true);
+            const currShort = formatIndoDate(selectedEndDate, true);
+            const rows = locationsData.map((loc, idx) => ({
+                "No": idx + 1, "Nama Titik / Cabang": loc.name,
+                [`Rating (${baseShort})`]: loc.prevRating, [`Rating (${currShort})`]: loc.newRating,
+                "Selisih Rating": Number((loc.newRating - loc.prevRating).toFixed(1)),
+                "Kebutuhan Ulasan Bintang 5": calculateNeededFiveStars(loc.newRating, loc.newReviews, targetRating),
+                [`Ulasan (${baseShort})`]: loc.prevReviews, [`Ulasan (${currShort})`]: loc.newReviews,
+                "GAP Ulasan": loc.newReviews - loc.prevReviews,
+                "Status Target": loc.newRating >= targetRating ? "Tercapai" : "Di Bawah Target",
+                "Highlight Ulasan": loc.highlight, "Link Google Maps": loc.maps || "-"
+            }));
+            rows.push({});
+            rows.push({
+                "No": "", "Nama Titik / Cabang": "RATA-RATA / TOTAL",
+                [`Rating (${baseShort})`]: Number(metrics.avgPrevRating.toFixed(2)), [`Rating (${currShort})`]: Number(metrics.avgNewRating.toFixed(2)),
+                "Selisih Rating": Number(metrics.avgDiff.toFixed(2)), "Kebutuhan Ulasan Bintang 5": metrics.totalFiveStarsNeeded,
+                [`Ulasan (${baseShort})`]: metrics.sumPrevReviews, [`Ulasan (${currShort})`]: metrics.sumNewReviews,
+                "GAP Ulasan": metrics.gapReviews, "Status Target": `KPI: ${metrics.kpiPercentage.toFixed(2)}% (Target ${targetRating.toFixed(1)})`,
+                "Highlight Ulasan": "", "Link Google Maps": ""
+            });
+
+            const worksheet = XLSX.utils.json_to_sheet(rows);
+            worksheet['!cols'] = [{ wch: 5 }, { wch: 32 }, { wch: 18 }, { wch: 18 }, { wch: 14 }, { wch: 24 }, { wch: 18 }, { wch: 18 }, { wch: 12 }, { wch: 22 }, { wch: 52 }, { wch: 40 }];
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Google Review JNE Bandung");
+            XLSX.writeFile(workbook, `Indikator_Google_Review_JNE_Bandung_${selectedStartDate}_${selectedEndDate}.xlsx`);
+            showToast('File Excel periode terpilih berhasil diunduh!', 'success');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = { success: 'bg-emerald-600/95 text-white border border-emerald-400/35', error: 'bg-rose-600/95 text-white border border-rose-400/35', info: 'bg-slate-900/90 text-white border border-white/20' };
+            const icons = { success: 'fa-circle-check', error: 'fa-circle-exclamation', info: 'fa-circle-info' };
+            toast.className = `${colors[type]} backdrop-blur-xl px-4 py-3 rounded-2xl shadow-xl text-xs font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-sm"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => { toast.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => toast.remove(), 300); }, 3500);
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
