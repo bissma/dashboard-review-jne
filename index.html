@@ -2,7 +2,7 @@
 <html lang="id" class="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <title>Dashboard Indikator Google Review - JNE KCU Bandung</title>
 
     <!-- Google Fonts: Inter -->
@@ -43,16 +43,16 @@
                            radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.14), transparent 45%),
                            linear-gradient(135deg, #EEF2F7 0%, #E2E8F0 100%);
             --glass-bg: rgba(255, 255, 255, 0.68);
-            --glass-elevated: rgba(255, 255, 255, 0.92);
+            --glass-elevated: rgba(255, 255, 255, 0.94);
             --glass-subcard: rgba(255, 255, 255, 0.56);
             --glass-border: rgba(255, 255, 255, 0.78);
             --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
-            --header-bg: rgba(255, 255, 255, 0.74);
+            --header-bg: rgba(255, 255, 255, 0.78);
             --text-primary: #0F172A;
             --text-secondary: #475569;
             --text-muted: #64748B;
             --border-subtle: rgba(15, 23, 42, 0.09);
-            --input-bg: rgba(255, 255, 255, 0.82);
+            --input-bg: rgba(255, 255, 255, 0.85);
             --input-border: rgba(148, 163, 184, 0.45);
             --pill-group-bg: rgba(15, 23, 42, 0.06);
             --pill-active-bg: #FFFFFF;
@@ -68,16 +68,16 @@
                            radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.12), transparent 45%),
                            linear-gradient(135deg, #090D16 0%, #111827 100%);
             --glass-bg: rgba(22, 30, 46, 0.68);
-            --glass-elevated: rgba(20, 28, 46, 0.95);
+            --glass-elevated: rgba(20, 28, 46, 0.96);
             --glass-subcard: rgba(15, 23, 42, 0.56);
             --glass-border: rgba(255, 255, 255, 0.13);
             --glass-shadow: 0 10px 36px rgba(0, 0, 0, 0.44);
-            --header-bg: rgba(15, 23, 42, 0.78);
+            --header-bg: rgba(15, 23, 42, 0.82);
             --text-primary: #F8FAFC;
             --text-secondary: #CBD5E1;
             --text-muted: #94A3B8;
             --border-subtle: rgba(255, 255, 255, 0.10);
-            --input-bg: rgba(15, 23, 42, 0.76);
+            --input-bg: rgba(15, 23, 42, 0.78);
             --input-border: rgba(255, 255, 255, 0.16);
             --pill-group-bg: rgba(255, 255, 255, 0.08);
             --pill-active-bg: rgba(56, 189, 248, 0.24);
@@ -93,6 +93,7 @@
             color: var(--text-primary);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             min-height: 100vh;
+            overflow-x: hidden;
             transition: background 0.35s ease, color 0.25s ease;
         }
 
@@ -109,7 +110,7 @@
             backdrop-filter: blur(30px) saturate(195%);
             -webkit-backdrop-filter: blur(30px) saturate(195%);
             border: 1px solid var(--glass-border);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.26);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
         }
 
         .mac-subcard {
@@ -156,6 +157,9 @@
             background: rgba(148, 163, 184, 0.12);
         }
 
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
         /* ========================================================= */
         /* ANIMASI SPRING & BOUNCE                                   */
         /* ========================================================= */
@@ -180,14 +184,19 @@
         }
 
         @keyframes pickerSpringIn {
-            0% { opacity: 0; transform: translateY(-14px) scale(0.92); }
+            0% { opacity: 0; transform: translateY(-14px) scale(0.94); }
             60% { opacity: 1; transform: translateY(4px) scale(1.015); }
             82% { transform: translateY(-1px) scale(0.996); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .animate-picker-spring {
-            transform-origin: top left;
-            animation: pickerSpringIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            transform-origin: top center;
+            animation: pickerSpringIn 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @media (min-width: 768px) {
+            .animate-picker-spring {
+                transform-origin: top left;
+            }
         }
 
         @keyframes dayCellPop {
@@ -212,7 +221,7 @@
         /* Calendar Day Cells */
         .cal-day-btn {
             position: relative;
-            height: 34px;
+            height: 36px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -222,6 +231,9 @@
             transition: background-color 0.16s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.16s ease;
             cursor: pointer;
             user-select: none;
+        }
+        @media (min-width: 640px) {
+            .cal-day-btn { height: 34px; }
         }
         .cal-day-btn:hover:not(.cal-day-selected) {
             background: var(--cal-hover-bg);
@@ -276,7 +288,7 @@
         #hamburger-btn.is-open .ham-line-2 { opacity: 0; }
         #hamburger-btn.is-open .ham-line-3 { transform: translateY(-5px) rotate(-45deg); }
 
-        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.7); }
@@ -285,22 +297,22 @@
 <body class="antialiased selection:bg-blue-500 selection:text-white">
 
     <!-- Toast Container -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm"></div>
+    <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto z-[70] flex flex-col gap-2 sm:max-w-sm"></div>
 
     <!-- Backdrop Blur saat Dropdown/DatePicker terbuka -->
-    <div id="menu-blur-overlay" onclick="closeAllPopovers()" class="fixed inset-0 bg-slate-950/20 backdrop-blur-xs z-30 opacity-0 pointer-events-none transition-opacity duration-200"></div>
+    <div id="menu-blur-overlay" onclick="closeAllPopovers()" class="fixed inset-0 bg-slate-950/30 backdrop-blur-xs z-30 opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
     <!-- ===================================================================== -->
-    <!-- STICKY TOP NAVBAR (macOS Frosted Glass)                               -->
+    <!-- STICKY TOP NAVBAR (macOS Frosted Glass - Mobile & Desktop Friendly)   -->
     <!-- ===================================================================== -->
     <header class="mac-header sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-            <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
                 <!-- Brand & Title -->
-                <div class="flex items-center gap-3">
-                    <div onclick="document.getElementById('logo-file-input').click()" title="Klik untuk ganti logo JNE" class="cursor-pointer group relative w-11 h-11 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-theme-subtle shadow-sm flex items-center justify-center overflow-hidden shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div onclick="document.getElementById('logo-file-input').click()" title="Klik untuk ganti logo JNE" class="cursor-pointer group relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-theme-subtle shadow-sm flex items-center justify-center overflow-hidden shrink-0">
                         <img id="jne-header-logo" src="" alt="Logo JNE" class="hidden w-full h-full object-contain p-1">
-                        <svg id="jne-default-svg" viewBox="0 0 120 48" class="w-10 h-10">
+                        <svg id="jne-default-svg" viewBox="0 0 120 48" class="w-9 h-9 sm:w-10 sm:h-10">
                             <rect width="120" height="48" rx="10" fill="#002F87"/>
                             <path d="M8 36 L26 12 L34 12 L16 36 Z" fill="#ED1C24"/>
                             <path d="M20 36 L38 12 L44 12 L26 36 Z" fill="#FFFFFF"/>
@@ -309,35 +321,19 @@
                         <input type="file" id="logo-file-input" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)">
                     </div>
 
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-theme-primary">Indikator Google Review</h1>
-                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-600/15 text-blue-700 dark:text-blue-300 border border-blue-500/25">
-                                JNE KCU BANDUNG (<span id="header-branch-count">27</span> Titik)
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 sm:gap-2">
+                            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-theme-primary truncate">Indikator Google Review</h1>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-600/15 text-blue-700 dark:text-blue-300 border border-blue-500/25 shrink-0">
+                                <span class="hidden sm:inline">JNE KCU BANDUNG&nbsp;</span>(<span id="header-branch-count">27</span>)
                             </span>
                         </div>
-                        <p class="text-[11px] text-theme-secondary mt-0.5">Monitoring Rating, Pertambahan Ulasan &amp; Target KPI</p>
+                        <p class="text-[10px] sm:text-[11px] text-theme-secondary mt-0.5 truncate">Monitoring Rating, Ulasan &amp; Target KPI</p>
                     </div>
                 </div>
 
-                <!-- Navigasi Tab Utama (3 Halaman) -->
-                <nav class="mac-pill-group flex items-center gap-1 p-1 rounded-2xl overflow-x-auto max-w-full">
-                    <button id="nav-tab-dashboard" onclick="switchMainView('dashboard')" class="px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold mac-pill-active transition flex items-center gap-1.5 shrink-0">
-                        <i class="fa-solid fa-chart-line text-blue-500"></i>
-                        <span>Dashboard Rating</span>
-                    </button>
-                    <button id="nav-tab-reviews" onclick="switchMainView('reviews')" class="px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold text-theme-secondary hover:text-theme-primary transition flex items-center gap-1.5 shrink-0">
-                        <i class="fa-solid fa-comments text-emerald-500"></i>
-                        <span>Pertambahan Ulasan</span>
-                    </button>
-                    <button id="nav-tab-input" onclick="switchMainView('input')" class="px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold text-theme-secondary hover:text-theme-primary transition flex items-center gap-1.5 shrink-0">
-                        <i class="fa-solid fa-pen-to-square text-rose-500"></i>
-                        <span>Input Manual &amp; Tabel</span>
-                    </button>
-                </nav>
-
                 <!-- Kanan: Theme Toggle & Hamburger Menu -->
-                <div class="flex items-center gap-2 relative">
+                <div class="flex items-center gap-2 relative order-2 lg:order-3">
                     <div class="mac-pill-group hidden md:flex items-center p-1 rounded-xl">
                         <button id="theme-light-btn" onclick="setThemeMode('light')" class="px-2.5 py-1 rounded-lg text-xs font-semibold mac-pill-active transition flex items-center gap-1">
                             <i class="fa-solid fa-sun text-amber-500"></i>
@@ -349,14 +345,14 @@
                         </button>
                     </div>
 
-                    <button id="hamburger-btn" onclick="toggleHamburgerMenu(event)" class="mac-subcard hover:opacity-90 w-10 h-10 rounded-2xl flex flex-col items-center justify-center gap-1 transition cursor-pointer" title="Menu Aksi & Import/Export">
+                    <button id="hamburger-btn" onclick="toggleHamburgerMenu(event)" class="mac-subcard hover:opacity-90 w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex flex-col items-center justify-center gap-1 transition cursor-pointer" title="Menu Aksi & Import/Export">
                         <span class="ham-line ham-line-1 w-4 h-0.5 bg-current rounded-full"></span>
                         <span class="ham-line ham-line-2 w-4 h-0.5 bg-current rounded-full"></span>
                         <span class="ham-line ham-line-3 w-4 h-0.5 bg-current rounded-full"></span>
                     </button>
 
                     <!-- Dropdown Hamburger Menu -->
-                    <div id="hamburger-dropdown" class="hidden absolute right-0 top-12 w-64 mac-glass-elevated rounded-2xl p-2 z-50 space-y-1 text-xs">
+                    <div id="hamburger-dropdown" class="hidden absolute right-0 top-11 sm:top-12 w-64 mac-glass-elevated rounded-2xl p-2 z-50 space-y-1 text-xs">
                         <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-theme-muted">Menu Aksi &amp; Data</div>
 
                         <button onclick="closeAllPopovers(); openDateArchiveModal();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-indigo-500/15 text-theme-primary font-semibold flex items-center gap-2.5 transition">
@@ -392,58 +388,76 @@
                             <span>Ganti Logo Header</span>
                         </button>
 
-                        <div class="md:hidden my-1 border-t border-theme-subtle pt-1 flex items-center justify-between px-3 py-1">
+                        <div class="md:hidden my-1 border-t border-theme-subtle pt-1.5 flex items-center justify-between px-3 py-1">
                             <span class="text-theme-secondary font-semibold">Tema Tampilan</span>
                             <div class="flex gap-1">
-                                <button onclick="setThemeMode('light')" class="px-2 py-1 rounded-lg mac-subcard font-bold">Light</button>
-                                <button onclick="setThemeMode('dark')" class="px-2 py-1 rounded-lg mac-subcard font-bold">Dark</button>
+                                <button onclick="setThemeMode('light')" class="px-2.5 py-1 rounded-lg mac-subcard font-bold">Light</button>
+                                <button onclick="setThemeMode('dark')" class="px-2.5 py-1 rounded-lg mac-subcard font-bold">Dark</button>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                <!-- Navigasi Tab Utama (Full width bar di HP, tengah di Desktop) -->
+                <nav class="mac-pill-group w-full lg:w-auto order-3 lg:order-2 flex items-center justify-between sm:justify-start gap-1 p-1 rounded-2xl overflow-x-auto no-scrollbar">
+                    <button id="nav-tab-dashboard" onclick="switchMainView('dashboard')" class="flex-1 sm:flex-initial justify-center px-2.5 sm:px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold mac-pill-active transition flex items-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-chart-line text-blue-500"></i>
+                        <span>Dashboard Rating</span>
+                    </button>
+                    <button id="nav-tab-reviews" onclick="switchMainView('reviews')" class="flex-1 sm:flex-initial justify-center px-2.5 sm:px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold text-theme-secondary hover:text-theme-primary transition flex items-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-comments text-emerald-500"></i>
+                        <span>Pertambahan Ulasan</span>
+                    </button>
+                    <button id="nav-tab-input" onclick="switchMainView('input')" class="flex-1 sm:flex-initial justify-center px-2.5 sm:px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold text-theme-secondary hover:text-theme-primary transition flex items-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-pen-to-square text-rose-500"></i>
+                        <span>Input &amp; Tabel</span>
+                    </button>
+                </nav>
             </div>
 
             <!-- ============================================================= -->
             <!-- BAR RENTANG TANGGAL (TANGGAL AWAL - TANGGAL AKHIR)            -->
             <!-- ============================================================= -->
-            <div class="mt-3 pt-2.5 border-t border-theme-subtle flex flex-wrap items-center justify-between gap-2.5 text-xs relative">
-                <div class="flex flex-wrap items-center gap-2">
+            <div class="mt-2.5 pt-2.5 border-t border-theme-subtle flex flex-wrap items-center justify-between gap-2 text-xs relative">
+                <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                     <!-- Tombol Kapsul Trigger Kalender -->
-                    <button id="date-picker-trigger" onclick="toggleDateRangePicker(event)" class="mac-subcard hover:border-blue-400/60 px-3.5 py-1.5 rounded-2xl flex items-center gap-2.5 font-semibold text-theme-primary shadow-2xs transition cursor-pointer group">
-                        <span class="w-6 h-6 rounded-xl bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
-                            <i class="fa-regular fa-calendar text-xs"></i>
-                        </span>
-                        <span id="trigger-preset-badge" class="px-2 py-0.5 rounded-lg bg-blue-500/15 text-blue-700 dark:text-blue-300 text-[11px] font-bold">7 hari terakhir</span>
-                        <span class="font-bold tracking-tight">
-                            <span class="label-base-date">17 Nov 2026</span> &ndash; <span class="label-curr-date text-blue-600 dark:text-blue-400">24 Nov 2026</span>
-                        </span>
-                        <i id="date-trigger-chevron" class="fa-solid fa-chevron-down text-[10px] text-theme-muted transition-transform duration-300"></i>
+                    <button id="date-picker-trigger" onclick="toggleDateRangePicker(event)" class="w-full sm:w-auto justify-between sm:justify-start mac-subcard hover:border-blue-400/60 px-3 sm:px-3.5 py-1.5 rounded-2xl flex items-center gap-2 font-semibold text-theme-primary shadow-2xs transition cursor-pointer group">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-6 h-6 rounded-xl bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fa-regular fa-calendar text-xs"></i>
+                            </span>
+                            <span id="trigger-preset-badge" class="px-2 py-0.5 rounded-lg bg-blue-500/15 text-blue-700 dark:text-blue-300 text-[10px] sm:text-[11px] font-bold shrink-0">7 hari terakhir</span>
+                            <span class="font-bold tracking-tight text-[11px] sm:text-xs truncate">
+                                <span class="label-base-date">-</span> &ndash; <span class="label-curr-date text-blue-600 dark:text-blue-400">-</span>
+                            </span>
+                        </div>
+                        <i id="date-trigger-chevron" class="fa-solid fa-chevron-down text-[10px] text-theme-muted transition-transform duration-300 shrink-0"></i>
                     </button>
 
                     <!-- Info Resolusi Arsip -->
-                    <span id="archive-resolution-note" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-theme-secondary px-2.5 py-1 rounded-xl mac-subcard">
+                    <span id="archive-resolution-note" class="hidden md:inline-flex items-center gap-1.5 text-[11px] text-theme-secondary px-2.5 py-1 rounded-xl mac-subcard">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                         <span>Data aktif</span>
                     </span>
                 </div>
 
-                <div class="flex items-center gap-2">
+                <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
                     <span id="archive-count-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full mac-subcard text-theme-secondary">
                         2 Titik Arsip
                     </span>
-                    <button onclick="openDateArchiveModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition flex items-center gap-1.5 shadow-2xs cursor-pointer">
+                    <button onclick="openDateArchiveModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] sm:text-xs font-bold transition flex items-center gap-1.5 shadow-2xs cursor-pointer">
                         <i class="fa-solid fa-camera"></i>
                         <span>Rekam Data Tanggal</span>
                     </button>
                 </div>
 
                 <!-- ========================================================= -->
-                <!-- POPOVER KALENDER DUAL-MONTH + PRESETS (TANGGAL AWAL-AKHIR) -->
+                <!-- POPOVER KALENDER DUAL-MONTH + PRESETS (RESPONSIF HP & WEB) -->
                 <!-- ========================================================= -->
-                <div id="custom-date-popover" onclick="event.stopPropagation()" class="hidden absolute left-0 top-12 w-full max-w-[740px] mac-glass-elevated rounded-3xl z-50 overflow-hidden">
+                <div id="custom-date-popover" onclick="event.stopPropagation()" class="hidden fixed inset-x-3 top-20 sm:inset-x-6 md:absolute md:inset-x-auto md:left-0 md:top-12 md:w-[740px] max-h-[82vh] overflow-y-auto mac-glass-elevated rounded-3xl z-50">
                     <div class="flex flex-col md:flex-row">
                         <!-- Kolom Kiri: Daftar Preset Cepat -->
-                        <div class="md:w-48 p-3 border-b md:border-b-0 md:border-r border-theme-subtle bg-white/25 dark:bg-slate-900/35 flex flex-row md:flex-col gap-1 overflow-x-auto md:overflow-y-auto md:max-h-[380px] shrink-0">
+                        <div class="md:w-48 p-2.5 sm:p-3 border-b md:border-b-0 md:border-r border-theme-subtle bg-white/25 dark:bg-slate-900/35 flex flex-row md:flex-col gap-1 overflow-x-auto no-scrollbar md:overflow-y-auto md:max-h-[380px] shrink-0">
                             <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-theme-muted mb-0.5">
                                 <i class="fa-solid fa-wand-magic-sparkles text-blue-500"></i>
                                 <span>Rentang Cepat</span>
@@ -452,7 +466,7 @@
                         </div>
 
                         <!-- Kolom Kanan: Kalender 2 Bulan + Input Tanggal Awal - Akhir -->
-                        <div class="flex-1 p-4 flex flex-col justify-between">
+                        <div class="flex-1 p-3.5 sm:p-4 flex flex-col justify-between">
                             <!-- Header Navigasi Bulan -->
                             <div class="flex items-center justify-between mb-3">
                                 <button type="button" onclick="shiftCalendarMonths(-1)" class="w-8 h-8 rounded-xl mac-subcard hover:bg-blue-500/15 text-theme-primary flex items-center justify-center transition active:scale-90 cursor-pointer" title="Bulan sebelumnya">
@@ -460,8 +474,8 @@
                                 </button>
 
                                 <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
-                                    <span id="cal-month-title-left" class="text-xs sm:text-sm font-extrabold text-theme-primary">Oktober 2026</span>
-                                    <span id="cal-month-title-right" class="hidden sm:inline text-xs sm:text-sm font-extrabold text-theme-primary">November 2026</span>
+                                    <span id="cal-month-title-left" class="text-xs sm:text-sm font-extrabold text-theme-primary">November 2026</span>
+                                    <span id="cal-month-title-right" class="hidden sm:inline text-xs sm:text-sm font-extrabold text-theme-primary">Desember 2026</span>
                                 </div>
 
                                 <button type="button" onclick="shiftCalendarMonths(1)" class="w-8 h-8 rounded-xl mac-subcard hover:bg-blue-500/15 text-theme-primary flex items-center justify-center transition active:scale-90 cursor-pointer" title="Bulan berikutnya">
@@ -469,7 +483,7 @@
                                 </button>
                             </div>
 
-                            <!-- Grid 2 Kalender Berdampingan -->
+                            <!-- Grid 2 Kalender Berdampingan (1 bulan di HP, 2 bulan di Tablet/Desktop) -->
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                 <!-- Kalender Kiri -->
                                 <div>
@@ -494,28 +508,28 @@
                                     <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
                                     <span>Tanggal dengan arsip data</span>
                                 </span>
-                                <span id="picker-selection-hint" class="font-semibold text-blue-600 dark:text-blue-400">Klik tanggal awal dan tanggal akhir</span>
+                                <span id="picker-selection-hint" class="font-semibold text-blue-600 dark:text-blue-400">Klik tanggal awal &amp; akhir</span>
                             </div>
 
                             <!-- Bagian Bawah: Input Tanggal Awal - Tanggal Akhir + Tombol Batal / Update -->
-                            <div class="mt-3 pt-3 border-t border-theme-subtle flex flex-wrap items-center justify-between gap-3">
-                                <div class="flex flex-wrap items-center gap-2">
+                            <div class="mt-3 pt-3 border-t border-theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:flex sm:items-center sm:gap-2">
                                     <div>
                                         <span class="block text-[9px] font-bold uppercase tracking-wider text-theme-muted mb-0.5">Tanggal Awal</span>
-                                        <input type="date" id="picker-input-start" onchange="handleManualDateInputInPicker()" class="px-2.5 py-1.5 rounded-xl mac-input text-xs font-bold">
+                                        <input type="date" id="picker-input-start" onchange="handleManualDateInputInPicker()" class="w-full px-2.5 py-1.5 rounded-xl mac-input text-xs font-bold">
                                     </div>
-                                    <span class="text-sm font-extrabold text-theme-muted mt-3.5 px-1">&ndash;</span>
+                                    <span class="text-sm font-extrabold text-theme-muted mt-3.5 px-0.5 text-center">&ndash;</span>
                                     <div>
                                         <span class="block text-[9px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-0.5">Tanggal Akhir</span>
-                                        <input type="date" id="picker-input-end" onchange="handleManualDateInputInPicker()" class="px-2.5 py-1.5 rounded-xl mac-input text-xs font-bold">
+                                        <input type="date" id="picker-input-end" onchange="handleManualDateInputInPicker()" class="w-full px-2.5 py-1.5 rounded-xl mac-input text-xs font-bold">
                                     </div>
                                 </div>
 
-                                <div class="flex items-center gap-2 self-end">
-                                    <button type="button" onclick="cancelDateRangePicker()" class="px-4 py-1.5 rounded-xl mac-subcard hover:opacity-80 text-xs font-bold text-theme-secondary transition cursor-pointer">
+                                <div class="flex items-center justify-end gap-2">
+                                    <button type="button" onclick="cancelDateRangePicker()" class="flex-1 sm:flex-initial px-4 py-2 sm:py-1.5 rounded-xl mac-subcard hover:opacity-80 text-xs font-bold text-theme-secondary transition cursor-pointer">
                                         Batal
                                     </button>
-                                    <button type="button" onclick="applyDateRangePicker()" class="px-5 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-xs font-extrabold text-white shadow-md transition active:scale-95 cursor-pointer">
+                                    <button type="button" onclick="applyDateRangePicker()" class="flex-1 sm:flex-initial px-5 py-2 sm:py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-xs font-extrabold text-white shadow-md transition active:scale-95 cursor-pointer">
                                         Update
                                     </button>
                                 </div>
@@ -530,44 +544,44 @@
     <!-- ===================================================================== -->
     <!-- MAIN CONTENT CONTAINER                                                -->
     <!-- ===================================================================== -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
 
         <!-- ================================================================= -->
         <!-- HALAMAN 1: DASHBOARD UTAMA RATING & SIMULASI KPI                  -->
         <!-- ================================================================= -->
-        <div id="view-dashboard" class="space-y-6">
+        <div id="view-dashboard" class="space-y-5 sm:space-y-6">
             <!-- 4 Kartu KPI Utama -->
-            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
                 <!-- Card 1: Rata-rata Rating -->
-                <div class="mac-glass rounded-3xl p-5 relative overflow-hidden">
+                <div class="mac-glass rounded-3xl p-4 sm:p-5 relative overflow-hidden">
                     <div class="flex justify-between items-start">
                         <div>
-                            <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Rata-rata Rating (<span class="label-curr-date">24 Nov 2026</span>)</p>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Rata-rata Rating (<span class="label-curr-date">-</span>)</p>
                             <div class="flex items-baseline gap-2 mt-1.5">
-                                <h2 id="kpi-avg-rating" class="text-3xl font-extrabold text-theme-primary">2.98</h2>
+                                <h2 id="kpi-avg-rating" class="text-2xl sm:text-3xl font-extrabold text-theme-primary">2.98</h2>
                                 <span class="text-sm font-medium text-theme-muted">/ 5.0</span>
                             </div>
                         </div>
-                        <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-500 flex items-center justify-center border border-amber-400/30">
+                        <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-500 flex items-center justify-center border border-amber-400/30 shrink-0">
                             <i class="fa-solid fa-star text-lg"></i>
                         </div>
                     </div>
                     <div class="mt-3.5 flex items-center justify-between text-xs">
-                        <span class="text-theme-secondary"><span class="label-base-date">17 Nov 2026</span>: <strong id="kpi-prev-avg" class="text-theme-primary">2.99</strong></span>
+                        <span class="text-theme-secondary"><span class="label-base-date">-</span>: <strong id="kpi-prev-avg" class="text-theme-primary">2.99</strong></span>
                         <span id="kpi-avg-diff" class="font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-300">-0.01</span>
                     </div>
                 </div>
 
                 <!-- Card 2: Indikator Pencapaian KPI (%) -->
-                <div class="mac-glass rounded-3xl p-5 relative overflow-hidden">
-                    <div class="flex justify-between items-start">
+                <div class="mac-glass rounded-3xl p-4 sm:p-5 relative overflow-hidden">
+                    <div class="flex justify-between items-start gap-2">
                         <div>
                             <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Pencapaian Target KPI</p>
                             <div class="flex items-baseline gap-2 mt-1.5">
-                                <h2 id="kpi-achievement" class="text-3xl font-extrabold text-amber-500">85.19%</h2>
+                                <h2 id="kpi-achievement" class="text-2xl sm:text-3xl font-extrabold text-amber-500">85.19%</h2>
                             </div>
                         </div>
-                        <div class="mac-subcard flex items-center gap-1.5 px-2.5 py-1 rounded-xl">
+                        <div class="mac-subcard flex items-center gap-1.5 px-2.5 py-1 rounded-xl shrink-0">
                             <label for="target-rating-input" class="text-[11px] font-bold text-theme-secondary">Target:</label>
                             <input type="number" id="target-rating-input" step="0.1" min="1" max="4.9" value="3.5" 
                                 onchange="updateTargetRating(this.value)"
@@ -587,35 +601,35 @@
                 </div>
 
                 <!-- Card 3: Total Ulasan & GAP -->
-                <div class="mac-glass rounded-3xl p-5 relative overflow-hidden">
+                <div class="mac-glass rounded-3xl p-4 sm:p-5 relative overflow-hidden">
                     <div class="flex justify-between items-start">
                         <div>
-                            <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Total Ulasan (<span class="label-curr-date">24 Nov 2026</span>)</p>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Total Ulasan (<span class="label-curr-date">-</span>)</p>
                             <div class="flex items-baseline gap-2 mt-1.5">
-                                <h2 id="kpi-total-reviews" class="text-3xl font-extrabold text-theme-primary">14.583</h2>
+                                <h2 id="kpi-total-reviews" class="text-2xl sm:text-3xl font-extrabold text-theme-primary">14.583</h2>
                             </div>
                         </div>
-                        <div class="w-10 h-10 rounded-2xl bg-blue-500/20 text-blue-500 flex items-center justify-center border border-blue-400/30">
+                        <div class="w-10 h-10 rounded-2xl bg-blue-500/20 text-blue-500 flex items-center justify-center border border-blue-400/30 shrink-0">
                             <i class="fa-solid fa-comments text-lg"></i>
                         </div>
                     </div>
                     <div class="mt-3.5 flex items-center justify-between text-xs">
-                        <span class="text-theme-secondary"><span class="label-base-date">17 Nov 2026</span>: <strong id="kpi-prev-reviews" class="text-theme-primary">14.566</strong></span>
+                        <span class="text-theme-secondary"><span class="label-base-date">-</span>: <strong id="kpi-prev-reviews" class="text-theme-primary">14.566</strong></span>
                         <span id="kpi-gap-reviews" class="font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">+17 ulasan</span>
                     </div>
                 </div>
 
                 <!-- Card 4: Performa Cabang vs Target -->
-                <div class="mac-glass rounded-3xl p-5 relative overflow-hidden">
+                <div class="mac-glass rounded-3xl p-4 sm:p-5 relative overflow-hidden">
                     <div class="flex justify-between items-start">
                         <div>
                             <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Cabang Capai Target</p>
                             <div class="flex items-baseline gap-2 mt-1.5">
-                                <h2 id="kpi-above-target" class="text-3xl font-extrabold text-emerald-500">9</h2>
+                                <h2 id="kpi-above-target" class="text-2xl sm:text-3xl font-extrabold text-emerald-500">9</h2>
                                 <span id="kpi-total-branches" class="text-sm font-medium text-theme-muted">/ 27 titik</span>
                             </div>
                         </div>
-                        <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-500 flex items-center justify-center border border-emerald-400/30">
+                        <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-500 flex items-center justify-center border border-emerald-400/30 shrink-0">
                             <i class="fa-solid fa-building-circle-check text-lg"></i>
                         </div>
                     </div>
@@ -628,7 +642,7 @@
 
             <!-- SECTION: Simulasi & Target Pencapaian KPI -->
             <section class="mac-glass rounded-3xl overflow-hidden">
-                <div class="px-5 py-4 border-b border-theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="px-4 sm:px-5 py-4 border-b border-theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center shadow-sm shrink-0">
                             <i class="fa-solid fa-bullseye text-white text-sm"></i>
@@ -639,13 +653,13 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-2 self-start sm:self-center">
-                        <span id="target-roadmap-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-400/35">
+                        <span id="target-roadmap-badge" class="text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-400/35">
                             Kurang 14.81% menuju KPI 100%
                         </span>
                     </div>
                 </div>
 
-                <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
                     <!-- Kolom 1 -->
                     <div class="lg:col-span-4 flex flex-col justify-between mac-subcard rounded-2xl p-4 space-y-4">
                         <div>
@@ -710,14 +724,14 @@
             </section>
 
             <!-- Charts Grid Section -->
-            <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
                 <!-- Grafik Utama: LANDSCAPE -->
-                <div class="lg:col-span-12 mac-glass rounded-3xl p-5 flex flex-col">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-theme-subtle">
+                <div class="lg:col-span-12 mac-glass rounded-3xl p-4 sm:p-5 flex flex-col">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-4 border-b border-theme-subtle">
                         <div>
-                            <h3 class="text-base font-extrabold text-theme-primary flex items-center gap-2">
-                                <i class="fa-solid fa-chart-column text-rose-500"></i>
-                                Grafik Rating per Titik Layanan &mdash; Periode <span class="label-curr-date text-blue-600 dark:text-blue-400">24 Nov 2026</span> (<span id="chart-branch-count">27</span> Lokasi)
+                            <h3 class="text-sm sm:text-base font-extrabold text-theme-primary flex items-center gap-2">
+                                <i class="fa-solid fa-chart-column text-rose-500 shrink-0"></i>
+                                <span>Grafik Rating per Titik Layanan &mdash; <span class="label-curr-date text-blue-600 dark:text-blue-400">-</span> (<span id="chart-branch-count">27</span> Lokasi)</span>
                             </h3>
                             <p class="text-xs text-theme-secondary mt-0.5">Garis merah putus-putus horizontal menunjukkan batas Target KPI (<span class="target-display font-bold text-theme-primary">3.5</span>)</p>
                         </div>
@@ -734,30 +748,30 @@
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-4 text-xs text-theme-secondary my-3">
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-theme-secondary my-3">
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> Memenuhi Target (&ge; <span class="target-display">3.5</span>)</span>
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span> Perlu Perhatian (2.5 - 3.4)</span>
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-rose-500 inline-block"></span> Kritis (&lt; 2.5)</span>
                     </div>
 
                     <div class="overflow-x-auto pb-1">
-                        <div class="relative w-full min-w-[780px]" style="height: 390px;">
+                        <div class="relative w-full min-w-[760px]" style="height: 380px;">
                             <canvas id="branchRatingChart"></canvas>
                         </div>
                     </div>
                 </div>
 
                 <!-- Baris Bawah Grafik: Tren KPI & Distribusi Highlight -->
-                <div class="lg:col-span-6 mac-glass rounded-3xl p-5 flex flex-col justify-between">
+                <div class="lg:col-span-6 mac-glass rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
                     <div class="flex items-center justify-between gap-2 pb-3 border-b border-theme-subtle">
                         <div>
-                            <h3 class="text-base font-extrabold text-theme-primary flex items-center gap-2">
+                            <h3 class="text-sm sm:text-base font-extrabold text-theme-primary flex items-center gap-2">
                                 <i class="fa-solid fa-arrow-trend-up text-emerald-500"></i>
                                 Tren Historis Pencapaian KPI (%)
                             </h3>
-                            <p class="text-xs text-theme-secondary mt-0.5">Otomatis menggabungkan riwayat 2026 &amp; seluruh arsip tanggal tersimpan</p>
+                            <p class="text-xs text-theme-secondary mt-0.5">Otomatis update per tanggal hari ini (<strong class="label-today-short">-</strong>) &amp; seluruh arsip tersimpan</p>
                         </div>
-                        <button onclick="openDateArchiveModal()" class="text-xs bg-blue-600/90 hover:bg-blue-600 text-white font-semibold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1 shadow-sm" title="Rekam snapshot ke tanggal tertentu">
+                        <button onclick="openDateArchiveModal()" class="text-xs bg-blue-600/90 hover:bg-blue-600 text-white font-semibold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1 shadow-sm shrink-0" title="Rekam snapshot ke tanggal tertentu">
                             <i class="fa-solid fa-camera"></i>
                             <span>Rekam</span>
                         </button>
@@ -767,13 +781,13 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-6 mac-glass rounded-3xl p-5 flex flex-col justify-between">
+                <div class="lg:col-span-6 mac-glass rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
                     <div class="pb-3 border-b border-theme-subtle">
-                        <h3 class="text-base font-extrabold text-theme-primary flex items-center gap-2">
+                        <h3 class="text-sm sm:text-base font-extrabold text-theme-primary flex items-center gap-2">
                             <i class="fa-solid fa-chart-pie text-blue-500"></i>
                             Distribusi Highlight Ulasan Pelanggan
                         </h3>
-                        <p class="text-xs text-theme-secondary mt-0.5">Pengelompokan isu utama pada periode <span class="label-curr-date font-bold">24 Nov 2026</span></p>
+                        <p class="text-xs text-theme-secondary mt-0.5">Pengelompokan isu utama pada periode <span class="label-curr-date font-bold">-</span></p>
                     </div>
                     <div class="relative w-full h-64 mt-3 flex items-center justify-center">
                         <canvas id="highlightCategoryChart"></canvas>
@@ -781,13 +795,13 @@
                 </div>
 
                 <!-- Ringkasan Analisa Otomatis -->
-                <div class="lg:col-span-12 mac-glass rounded-3xl p-5">
-                    <div class="flex items-center justify-between mb-2.5">
+                <div class="lg:col-span-12 mac-glass rounded-3xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between mb-2.5 gap-2">
                         <h4 class="text-xs font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
-                            <i class="fa-solid fa-clipboard-check text-emerald-500"></i>
-                            Ringkasan Hasil Analisa (<span class="label-base-date">17 Nov 2026</span> &ndash; <span class="label-curr-date">24 Nov 2026</span>)
+                            <i class="fa-solid fa-clipboard-check text-emerald-500 shrink-0"></i>
+                            <span>Ringkasan Hasil Analisa (<span class="label-base-date">-</span> &ndash; <span class="label-curr-date">-</span>)</span>
                         </h4>
-                        <button onclick="copySummaryReport()" class="mac-subcard hover:opacity-80 text-xs px-2.5 py-1 rounded-lg text-theme-primary font-semibold transition">
+                        <button onclick="copySummaryReport()" class="mac-subcard hover:opacity-80 text-xs px-2.5 py-1 rounded-lg text-theme-primary font-semibold transition shrink-0">
                             <i class="fa-regular fa-copy mr-1"></i>Salin
                         </button>
                     </div>
@@ -799,61 +813,61 @@
         <!-- ================================================================= -->
         <!-- HALAMAN 2: MENU PERTAMBAHAN ULASAN (TANGGAL AWAL - TANGGAL AKHIR) -->
         <!-- ================================================================= -->
-        <div id="view-reviews" class="hidden space-y-6">
+        <div id="view-reviews" class="hidden space-y-5 sm:space-y-6">
             <!-- KPI Cards Pertambahan Ulasan -->
-            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="mac-glass rounded-3xl p-5">
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+                <div class="mac-glass rounded-3xl p-4 sm:p-5">
                     <div class="flex justify-between items-start">
                         <div>
-                            <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Ulasan (<span class="label-base-date">17 Nov 2026</span>)</p>
-                            <h2 id="rev-kpi-prev" class="text-3xl font-extrabold text-theme-primary mt-1.5">14.566</h2>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Ulasan (<span class="label-base-date">-</span>)</p>
+                            <h2 id="rev-kpi-prev" class="text-2xl sm:text-3xl font-extrabold text-theme-primary mt-1.5">14.566</h2>
                         </div>
-                        <div class="w-10 h-10 rounded-2xl bg-slate-500/20 text-slate-600 dark:text-slate-300 flex items-center justify-center border border-slate-400/30">
+                        <div class="w-10 h-10 rounded-2xl bg-slate-500/20 text-slate-600 dark:text-slate-300 flex items-center justify-center border border-slate-400/30 shrink-0">
                             <i class="fa-solid fa-clock-rotate-left text-lg"></i>
                         </div>
                     </div>
                     <p class="text-xs text-theme-secondary mt-3">Total ulasan pada tanggal awal</p>
                 </div>
 
-                <div class="mac-glass rounded-3xl p-5">
+                <div class="mac-glass rounded-3xl p-4 sm:p-5">
                     <div class="flex justify-between items-start">
                         <div>
-                            <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Ulasan (<span class="label-curr-date">24 Nov 2026</span>)</p>
-                            <h2 id="rev-kpi-curr" class="text-3xl font-extrabold text-blue-600 dark:text-blue-400 mt-1.5">14.583</h2>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Ulasan (<span class="label-curr-date">-</span>)</p>
+                            <h2 id="rev-kpi-curr" class="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 mt-1.5">14.583</h2>
                         </div>
-                        <div class="w-10 h-10 rounded-2xl bg-blue-500/20 text-blue-500 flex items-center justify-center border border-blue-400/30">
+                        <div class="w-10 h-10 rounded-2xl bg-blue-500/20 text-blue-500 flex items-center justify-center border border-blue-400/30 shrink-0">
                             <i class="fa-solid fa-comments text-lg"></i>
                         </div>
                     </div>
                     <p class="text-xs text-theme-secondary mt-3">Total ulasan pada tanggal akhir</p>
                 </div>
 
-                <div class="mac-glass rounded-3xl p-5">
+                <div class="mac-glass rounded-3xl p-4 sm:p-5">
                     <div class="flex justify-between items-start">
                         <div>
                             <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Pertambahan Ulasan (GAP)</p>
                             <div class="flex items-baseline gap-2 mt-1.5">
-                                <h2 id="rev-kpi-gap" class="text-3xl font-extrabold text-emerald-500">+17</h2>
+                                <h2 id="rev-kpi-gap" class="text-2xl sm:text-3xl font-extrabold text-emerald-500">+17</h2>
                                 <span id="rev-kpi-pct" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">+0.12%</span>
                             </div>
                         </div>
-                        <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-500 flex items-center justify-center border border-emerald-400/30">
+                        <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-500 flex items-center justify-center border border-emerald-400/30 shrink-0">
                             <i class="fa-solid fa-arrow-trend-up text-lg"></i>
                         </div>
                     </div>
                     <p class="text-xs text-theme-secondary mt-3">Selisih bersih periode terpilih</p>
                 </div>
 
-                <div class="mac-glass rounded-3xl p-5">
+                <div class="mac-glass rounded-3xl p-4 sm:p-5">
                     <div class="flex justify-between items-start">
                         <div>
                             <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">Cabang Bertambah Ulasan</p>
                             <div class="flex items-baseline gap-2 mt-1.5">
-                                <h2 id="rev-kpi-active-branches" class="text-3xl font-extrabold text-amber-500">0</h2>
+                                <h2 id="rev-kpi-active-branches" class="text-2xl sm:text-3xl font-extrabold text-amber-500">0</h2>
                                 <span id="rev-kpi-total-branches" class="text-sm font-medium text-theme-muted">/ 27 titik</span>
                             </div>
                         </div>
-                        <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-500 flex items-center justify-center border border-amber-400/30">
+                        <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-500 flex items-center justify-center border border-amber-400/30 shrink-0">
                             <i class="fa-solid fa-store text-lg"></i>
                         </div>
                     </div>
@@ -862,12 +876,12 @@
             </section>
 
             <!-- Grafik 1: Perbandingan Total Ulasan Tanggal Awal - Tanggal Akhir -->
-            <section class="mac-glass rounded-3xl p-5 flex flex-col">
+            <section class="mac-glass rounded-3xl p-4 sm:p-5 flex flex-col">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-theme-subtle">
                     <div>
-                        <h3 class="text-base font-extrabold text-theme-primary flex items-center gap-2">
-                            <i class="fa-solid fa-scale-balanced text-blue-500"></i>
-                            Grafik Jumlah Ulasan: <span class="label-base-date text-theme-secondary">17 Nov 2026</span> &ndash; <span class="label-curr-date text-blue-600 dark:text-blue-400">24 Nov 2026</span>
+                        <h3 class="text-sm sm:text-base font-extrabold text-theme-primary flex items-center gap-2">
+                            <i class="fa-solid fa-scale-balanced text-blue-500 shrink-0"></i>
+                            <span>Grafik Jumlah Ulasan: <span class="label-base-date text-theme-secondary">-</span> &ndash; <span class="label-curr-date text-blue-600 dark:text-blue-400">-</span></span>
                         </h3>
                         <p class="text-xs text-theme-secondary mt-0.5">Jumlah ulasan per titik layanan pada tanggal awal dan tanggal akhir periode</p>
                     </div>
@@ -892,27 +906,27 @@
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-5 text-xs text-theme-secondary my-3">
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-slate-400/80 inline-block"></span> <span class="label-base-date">17 Nov 2026</span> (Tanggal Awal)</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blue-500 inline-block"></span> <span class="label-curr-date">24 Nov 2026</span> (Tanggal Akhir)</span>
+                <div class="flex flex-wrap items-center gap-4 sm:gap-5 text-xs text-theme-secondary my-3">
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-slate-400/80 inline-block"></span> <span class="label-base-date">-</span> (Tanggal Awal)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blue-500 inline-block"></span> <span class="label-curr-date">-</span> (Tanggal Akhir)</span>
                 </div>
 
                 <div class="overflow-x-auto pb-1">
-                    <div class="relative w-full min-w-[780px]" style="height: 380px;">
+                    <div class="relative w-full min-w-[760px]" style="height: 380px;">
                         <canvas id="headToHeadReviewChart"></canvas>
                     </div>
                 </div>
             </section>
 
             <!-- Grafik 2: Peringkat GAP Pertambahan Ulasan -->
-            <section class="mac-glass rounded-3xl p-5 flex flex-col">
+            <section class="mac-glass rounded-3xl p-4 sm:p-5 flex flex-col">
                 <div class="pb-4 border-b border-theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                        <h3 class="text-base font-extrabold text-theme-primary flex items-center gap-2">
-                            <i class="fa-solid fa-chart-simple text-emerald-500"></i>
-                            Grafik Selisih Pertambahan Ulasan per Cabang (GAP Periode)
+                        <h3 class="text-sm sm:text-base font-extrabold text-theme-primary flex items-center gap-2">
+                            <i class="fa-solid fa-chart-simple text-emerald-500 shrink-0"></i>
+                            <span>Grafik Selisih Pertambahan Ulasan per Cabang (GAP Periode)</span>
                         </h3>
-                        <p class="text-xs text-theme-secondary mt-0.5">Menampilkan selisih bersih penambahan ulasan baru (<span class="text-emerald-500 font-bold">+ulasan</span>) periode <span class="label-base-date font-semibold">17 Nov 2026</span> &ndash; <span class="label-curr-date font-semibold">24 Nov 2026</span></p>
+                        <p class="text-xs text-theme-secondary mt-0.5">Menampilkan selisih bersih penambahan ulasan baru (<span class="text-emerald-500 font-bold">+ulasan</span>) periode <span class="label-base-date font-semibold">-</span> &ndash; <span class="label-curr-date font-semibold">-</span></p>
                     </div>
                     <span id="rev-gap-summary-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-400/35 self-start sm:self-center">
                         Total GAP: +17 Ulasan
@@ -920,7 +934,7 @@
                 </div>
 
                 <div class="overflow-x-auto pb-1 mt-3">
-                    <div class="relative w-full min-w-[780px]" style="height: 320px;">
+                    <div class="relative w-full min-w-[760px]" style="height: 320px;">
                         <canvas id="gapDeltaReviewChart"></canvas>
                     </div>
                 </div>
@@ -930,63 +944,63 @@
         <!-- ===================================================================== -->
         <!-- HALAMAN 3: MENU TERPISAH INPUT MANUAL & MONITORING PER CABANG         -->
         <!-- ===================================================================== -->
-        <div id="view-input" class="hidden space-y-5">
+        <div id="view-input" class="hidden space-y-4 sm:space-y-5">
             <!-- Mini Summary Bar -->
-            <div class="mac-glass rounded-3xl p-4 flex flex-wrap items-center justify-between gap-4">
-                <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs">
+            <div class="mac-glass rounded-3xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-4 sm:gap-6 text-xs">
                     <div>
                         <span class="text-theme-muted block text-[10px] uppercase font-bold">Rata-rata Rating</span>
                         <span id="mini-avg-rating" class="text-lg font-extrabold text-theme-primary">2.98</span>
                     </div>
-                    <div class="h-7 w-px bg-white/30"></div>
+                    <div class="hidden sm:block h-7 w-px bg-white/30"></div>
                     <div>
                         <span class="text-theme-muted block text-[10px] uppercase font-bold">Pencapaian KPI</span>
                         <span id="mini-kpi-pct" class="text-lg font-extrabold text-amber-500">85.19%</span>
                     </div>
-                    <div class="h-7 w-px bg-white/30"></div>
+                    <div class="hidden sm:block h-7 w-px bg-white/30"></div>
                     <div>
                         <span class="text-theme-muted block text-[10px] uppercase font-bold">Total Ulasan</span>
                         <span id="mini-total-reviews" class="text-lg font-extrabold text-theme-primary">14.583</span>
                     </div>
-                    <div class="h-7 w-px bg-white/30"></div>
+                    <div class="hidden sm:block h-7 w-px bg-white/30"></div>
                     <div>
                         <span class="text-theme-muted block text-[10px] uppercase font-bold">Kebutuhan ★5</span>
                         <span id="mini-needed-5star" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">+0</span>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <button onclick="openDateArchiveModal()" class="bg-indigo-600/90 hover:bg-indigo-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
                         <i class="fa-solid fa-camera"></i>
-                        <span>Rekam Data ke Tanggal</span>
+                        <span>Rekam Data</span>
                     </button>
                     <button onclick="switchMainView('reviews')" class="bg-emerald-600/90 hover:bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
                         <i class="fa-solid fa-chart-column"></i>
-                        <span>Grafik Pertambahan Ulasan</span>
+                        <span>Grafik Ulasan</span>
                     </button>
                     <button onclick="switchMainView('dashboard')" class="bg-blue-600/90 hover:bg-blue-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
                         <i class="fa-solid fa-chart-line"></i>
-                        <span>Dashboard Rating</span>
+                        <span>Dashboard</span>
                     </button>
                 </div>
             </div>
 
             <!-- Tabel Input Manual -->
             <section class="mac-glass rounded-3xl overflow-hidden">
-                <div class="p-5 border-b border-theme-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="p-4 sm:p-5 border-b border-theme-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div>
-                        <h3 class="text-lg font-extrabold text-theme-primary flex items-center gap-2">
+                        <h3 class="text-base sm:text-lg font-extrabold text-theme-primary flex items-center gap-2">
                             <i class="fa-solid fa-pen-to-square text-rose-500"></i>
-                            Input Manual &amp; Monitoring Data (<span class="label-base-date">17 Nov 2026</span> &ndash; <span class="label-curr-date">24 Nov 2026</span>)
+                            <span>Input Manual &amp; Monitoring (<span class="label-base-date">-</span> &ndash; <span class="label-curr-date">-</span>)</span>
                         </h3>
-                        <p class="text-xs text-theme-secondary mt-0.5">Perubahan langsung tersimpan ke arsip tanggal akhir (<strong class="label-curr-date">24 Nov 2026</strong>). Gunakan tombol <strong>Rekam Data ke Tanggal</strong> untuk menyimpan ke tanggal lain.</p>
+                        <p class="text-xs text-theme-secondary mt-0.5">Perubahan langsung tersimpan ke arsip tanggal akhir (<strong class="label-curr-date">-</strong>). Gunakan tombol <strong>Rekam Data</strong> untuk menyimpan ke tanggal lain.</p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
-                        <div class="relative">
+                        <div class="relative flex-1 sm:flex-initial">
                             <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-theme-muted text-xs"></i>
                             <input type="text" id="search-input" onkeyup="filterTable()" placeholder="Cari nama cabang..." 
-                                class="pl-8 pr-3 py-1.5 text-xs mac-input rounded-xl w-44 sm:w-56">
+                                class="pl-8 pr-3 py-1.5 text-xs mac-input rounded-xl w-full sm:w-56">
                         </div>
 
                         <select id="status-filter" onchange="filterTable()" class="py-1.5 px-2.5 text-xs mac-input rounded-xl font-semibold">
@@ -1007,14 +1021,14 @@
                         <thead>
                             <tr style="background: var(--table-header-bg);" class="text-white text-[11px] uppercase tracking-wider backdrop-blur-md">
                                 <th class="py-3 px-3 text-center w-10">No</th>
-                                <th class="py-3 px-3 min-w-[190px]">Nama Titik / Cabang</th>
+                                <th class="py-3 px-3 min-w-[180px]">Nama Titik / Cabang</th>
                                 <th class="py-3 px-2 text-center w-14">Maps</th>
-                                <th class="py-3 px-3 text-center bg-black/20">Rating (<span class="label-base-short">17 Nov</span>)</th>
-                                <th class="py-3 px-3 text-center bg-blue-600/30 border-x border-white/15">Rating (<span class="label-curr-short">24 Nov</span>)</th>
+                                <th class="py-3 px-3 text-center bg-black/20">Rating (<span class="label-base-short">-</span>)</th>
+                                <th class="py-3 px-3 text-center bg-blue-600/30 border-x border-white/15">Rating (<span class="label-curr-short">-</span>)</th>
                                 <th class="py-3 px-2 text-center">Selisih</th>
                                 <th class="py-3 px-3 text-center bg-emerald-600/25 border-x border-white/15">Target ★★★★★</th>
-                                <th class="py-3 px-3 text-center bg-black/20">Ulasan (<span class="label-base-short">17 Nov</span>)</th>
-                                <th class="py-3 px-3 text-center bg-blue-600/30 border-x border-white/15">Ulasan (<span class="label-curr-short">24 Nov</span>)</th>
+                                <th class="py-3 px-3 text-center bg-black/20">Ulasan (<span class="label-base-short">-</span>)</th>
+                                <th class="py-3 px-3 text-center bg-blue-600/30 border-x border-white/15">Ulasan (<span class="label-curr-short">-</span>)</th>
                                 <th class="py-3 px-2 text-center">GAP</th>
                                 <th class="py-3 px-3 min-w-[230px]">Highlight Ulasan</th>
                             </tr>
@@ -1029,11 +1043,11 @@
 
     <!-- Footer -->
     <footer class="mac-header border-t border-b-0 py-4 mt-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-theme-secondary gap-2">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-theme-secondary gap-2 text-center sm:text-left">
             <p>&copy; 2026 Dashboard Monitoring Google Review - JNE KCU Bandung.</p>
-            <p class="flex items-center gap-1.5 font-medium">
+            <p class="flex items-center justify-center gap-1.5 font-medium">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-                <span>Frosted Glassmorphism UI &bull; Spring Interactive Date Picker</span>
+                <span>Auto-Sync Excel &bull; Responsive Mobile &amp; Desktop UI</span>
             </p>
         </div>
     </footer>
@@ -1041,7 +1055,7 @@
     <!-- ===================================================================== -->
     <!-- MODAL KELOLA ARSIP TANGGAL / BULAN / TAHUN CUSTOM                     -->
     <!-- ===================================================================== -->
-    <div id="date-archive-modal" class="fixed inset-0 bg-slate-950/55 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div id="date-archive-modal" class="fixed inset-0 bg-slate-950/55 backdrop-blur-md z-50 hidden items-center justify-center p-3 sm:p-4">
         <div class="mac-glass-elevated rounded-3xl max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
             <div class="px-5 py-3.5 border-b border-theme-subtle flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2">
@@ -1055,7 +1069,7 @@
                 </button>
             </div>
 
-            <div class="p-5 overflow-y-auto space-y-5 text-xs">
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-5 text-xs">
                 <!-- Blok 1: Simpan Data Saat Ini ke Tanggal Custom -->
                 <div class="mac-subcard rounded-2xl p-4 space-y-3">
                     <h4 class="font-extrabold text-theme-primary flex items-center gap-2">
@@ -1065,7 +1079,7 @@
                     <p class="text-theme-secondary">Setelah meng-import file Excel terbaru atau mengubah angka di tabel, simpan snapshot-nya ke tanggal yang diinginkan agar muncul di kalender:</p>
                     <div class="flex flex-wrap items-center gap-2.5">
                         <input type="date" id="archive-custom-date-input" class="px-3 py-2 mac-input rounded-xl font-bold">
-                        <input type="text" id="archive-custom-note-input" placeholder="Catatan opsional (misal: Minggu 4 Nov)" class="px-3 py-2 mac-input rounded-xl flex-grow min-w-[160px]">
+                        <input type="text" id="archive-custom-note-input" placeholder="Catatan opsional (misal: Minggu 1 Des)" class="px-3 py-2 mac-input rounded-xl flex-grow min-w-[160px]">
                         <button onclick="saveCurrentDataToCustomDate()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-floppy-disk"></i>
                             <span>Simpan Snapshot</span>
@@ -1092,7 +1106,7 @@
 
                 <!-- Blok 3: Daftar Arsip Tanggal yang Sudah Tersimpan -->
                 <div class="space-y-2">
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <h4 class="font-extrabold text-theme-primary">3. Daftar Tanggal Tersimpan di Database</h4>
                         <div class="flex items-center gap-2">
                             <button onclick="exportAllArchivesJson()" class="mac-subcard hover:opacity-80 px-2.5 py-1 rounded-lg font-semibold text-theme-primary transition cursor-pointer" title="Unduh seluruh arsip tanggal sebagai file cadangan">
@@ -1111,7 +1125,7 @@
     </div>
 
     <!-- Modal Tambah Titik Lokasi Baru -->
-    <div id="add-modal" class="fixed inset-0 bg-slate-950/50 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div id="add-modal" class="fixed inset-0 bg-slate-950/50 backdrop-blur-md z-50 hidden items-center justify-center p-3 sm:p-4">
         <div class="mac-glass-elevated rounded-3xl max-w-md w-full overflow-hidden">
             <div class="px-5 py-3.5 border-b border-theme-subtle flex items-center justify-between">
                 <div class="flex items-center gap-2">
@@ -1162,7 +1176,7 @@
     </div>
 
     <!-- Modal Konfirmasi Custom -->
-    <div id="confirm-modal" class="fixed inset-0 bg-slate-950/50 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-950/50 backdrop-blur-md z-50 hidden items-center justify-center p-3 sm:p-4">
         <div class="mac-glass-elevated rounded-3xl max-w-sm w-full overflow-hidden p-5">
             <div class="flex items-center gap-3 mb-3">
                 <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-500 flex items-center justify-center shrink-0 border border-amber-400/30">
@@ -1230,22 +1244,22 @@
             "Review Komplain Terkait Kendala Pelayanan"
         ];
 
-        const STORAGE_PREFIX = 'jne_bdg_drive_d_review_v5_';
+        const STORAGE_PREFIX = 'jne_bdg_drive_d_review_v6_';
         const DEFAULT_BASE_DATE = '2026-11-17';
         const DEFAULT_CURR_DATE = '2026-11-24';
 
         let dateArchives = {};
-        let selectedStartDate = DEFAULT_BASE_DATE;
-        let selectedEndDate = DEFAULT_CURR_DATE;
+        let selectedStartDate = '';
+        let selectedEndDate = '';
         let activePresetId = '7d';
 
         // Temporary state saat popover kalender dibuka
-        let tempStartDate = DEFAULT_BASE_DATE;
-        let tempEndDate = DEFAULT_CURR_DATE;
+        let tempStartDate = '';
+        let tempEndDate = '';
         let tempPresetId = '7d';
-        let calSelectionStep = 0; // 0 = klik tanggal awal berikutnya, 1 = klik tanggal akhir berikutnya
+        let calSelectionStep = 0;
         let calViewYear = 2026;
-        let calViewMonth = 9; // 0-indexed: 9 = Oktober (kiri=Okt, kanan=Nov)
+        let calViewMonth = 10;
 
         let locationsData = [];
         let targetRating = 3.5;
@@ -1278,7 +1292,7 @@
         ];
 
         // =========================================================================
-        // 2. HELPER TANGGAL & RESOLUSI ARSIP
+        // 2. HELPER TANGGAL REAL-TIME (SELALU IKUT HARI PAS WEB DIBUKA) & ARSIP
         // =========================================================================
         function toIsoDate(dateObj) {
             const y = dateObj.getFullYear();
@@ -1310,11 +1324,6 @@
             return toIsoDate(new Date());
         }
 
-        function getLatestArchiveDate() {
-            const keys = Object.keys(dateArchives).sort();
-            return keys.length > 0 ? keys[keys.length - 1] : DEFAULT_CURR_DATE;
-        }
-
         function resolveSnapshotForDate(targetIso) {
             const sorted = Object.keys(dateArchives).sort();
             if (sorted.length === 0) return null;
@@ -1329,44 +1338,50 @@
             return { exact: false, matchedDate: chosenKey, snapshot: dateArchives[chosenKey] };
         }
 
+        // Preset sekarang selalu berpatokan pada HARI INI (tanggal saat dashboard dibuka)
         function computePresetRange(presetId) {
-            const anchorIso = getLatestArchiveDate();
-            const anchor = parseIsoDate(anchorIso);
+            const todayIso = getTodayIsoString();
+            const todayDt = parseIsoDate(todayIso);
 
             if (presetId === 'yesterday') {
-                const yest = addDaysIso(anchorIso, -1);
-                return { start: yest, end: anchorIso };
+                return { start: addDaysIso(todayIso, -1), end: todayIso };
             }
-            if (presetId === '7d') return { start: addDaysIso(anchorIso, -7), end: anchorIso };
-            if (presetId === '28d') return { start: addDaysIso(anchorIso, -28), end: anchorIso };
-            if (presetId === '30d') return { start: addDaysIso(anchorIso, -30), end: anchorIso };
-            if (presetId === '90d') return { start: addDaysIso(anchorIso, -90), end: anchorIso };
+            if (presetId === '7d') return { start: addDaysIso(todayIso, -7), end: todayIso };
+            if (presetId === '28d') return { start: addDaysIso(todayIso, -28), end: todayIso };
+            if (presetId === '30d') return { start: addDaysIso(todayIso, -30), end: todayIso };
+            if (presetId === '90d') return { start: addDaysIso(todayIso, -90), end: todayIso };
             if (presetId === 'this_week') {
-                const start = new Date(anchor);
-                start.setDate(anchor.getDate() - anchor.getDay());
-                return { start: toIsoDate(start), end: anchorIso };
+                const start = new Date(todayDt);
+                const day = todayDt.getDay(); // Minggu = 0, Senin = 1
+                const diffToMonday = day === 0 ? 6 : day - 1;
+                start.setDate(todayDt.getDate() - diffToMonday);
+                return { start: toIsoDate(start), end: todayIso };
             }
             if (presetId === 'last_week') {
-                const end = new Date(anchor);
-                end.setDate(anchor.getDate() - anchor.getDay() - 1);
-                const start = new Date(end);
-                start.setDate(end.getDate() - 6);
-                return { start: toIsoDate(start), end: toIsoDate(end) };
+                const day = todayDt.getDay();
+                const diffToMonday = day === 0 ? 6 : day - 1;
+                const thisMonday = new Date(todayDt);
+                thisMonday.setDate(todayDt.getDate() - diffToMonday);
+                const lastSunday = new Date(thisMonday);
+                lastSunday.setDate(thisMonday.getDate() - 1);
+                const lastMonday = new Date(lastSunday);
+                lastMonday.setDate(lastSunday.getDate() - 6);
+                return { start: toIsoDate(lastMonday), end: toIsoDate(lastSunday) };
             }
             if (presetId === 'this_month') {
-                const start = new Date(anchor.getFullYear(), anchor.getMonth(), 1);
-                return { start: toIsoDate(start), end: anchorIso };
+                const start = new Date(todayDt.getFullYear(), todayDt.getMonth(), 1);
+                return { start: toIsoDate(start), end: todayIso };
             }
             if (presetId === 'last_month') {
-                const start = new Date(anchor.getFullYear(), anchor.getMonth() - 1, 1);
-                const end = new Date(anchor.getFullYear(), anchor.getMonth(), 0);
+                const start = new Date(todayDt.getFullYear(), todayDt.getMonth() - 1, 1);
+                const end = new Date(todayDt.getFullYear(), todayDt.getMonth(), 0);
                 return { start: toIsoDate(start), end: toIsoDate(end) };
             }
             if (presetId === 'this_year') {
-                const start = new Date(anchor.getFullYear(), 0, 1);
-                return { start: toIsoDate(start), end: anchorIso };
+                const start = new Date(todayDt.getFullYear(), 0, 1);
+                return { start: toIsoDate(start), end: todayIso };
             }
-            return { start: tempStartDate, end: tempEndDate };
+            return { start: tempStartDate || addDaysIso(todayIso, -7), end: tempEndDate || todayIso };
         }
 
         function buildInitialArchives() {
@@ -1377,9 +1392,28 @@
                 id: l.id, name: l.name, rating: l.newRating, reviews: l.newReviews, highlight: l.highlight, maps: l.maps
             }));
             return {
-                [DEFAULT_BASE_DATE]: { date: DEFAULT_BASE_DATE, note: "Tanggal Awal", locations: baselineLocs },
-                [DEFAULT_CURR_DATE]: { date: DEFAULT_CURR_DATE, note: "Tanggal Akhir", locations: currentLocs }
+                [DEFAULT_BASE_DATE]: { date: DEFAULT_BASE_DATE, note: "Arsip Awal", locations: baselineLocs },
+                [DEFAULT_CURR_DATE]: { date: DEFAULT_CURR_DATE, note: "Arsip Sebelumnya", locations: currentLocs }
             };
+        }
+
+        // Pastikan tanggal hari ini tercatat di arsip jika belum ada
+        function ensureTodayArchiveExists() {
+            const todayIso = getTodayIsoString();
+            if (!dateArchives[todayIso]) {
+                const sorted = Object.keys(dateArchives).sort();
+                const latestKey = sorted.length > 0 ? sorted[sorted.length - 1] : null;
+                const sourceLocs = latestKey && dateArchives[latestKey]?.locations
+                    ? JSON.parse(JSON.stringify(dateArchives[latestKey].locations))
+                    : DEFAULT_LOCATIONS.map(l => ({
+                        id: l.id, name: l.name, rating: l.newRating, reviews: l.newReviews, highlight: l.highlight, maps: l.maps
+                    }));
+                dateArchives[todayIso] = {
+                    date: todayIso,
+                    note: "Update Terkini Hari Ini",
+                    locations: sourceLocs
+                };
+            }
         }
 
         function syncLocationsFromSelectedDates() {
@@ -1409,11 +1443,13 @@
                 };
             });
 
+            const todayShort = formatIndoDate(getTodayIsoString(), true);
             const baseFull = formatIndoDate(selectedStartDate, false);
             const currFull = formatIndoDate(selectedEndDate, false);
             const baseShort = formatIndoDate(selectedStartDate, true);
             const currShort = formatIndoDate(selectedEndDate, true);
 
+            document.querySelectorAll('.label-today-short').forEach(el => el.textContent = todayShort);
             document.querySelectorAll('.label-base-date').forEach(el => el.textContent = baseFull);
             document.querySelectorAll('.label-curr-date').forEach(el => el.textContent = currFull);
             document.querySelectorAll('.label-base-short').forEach(el => el.textContent = baseShort);
@@ -1580,7 +1616,7 @@
                 const isActive = p.id === tempPresetId;
                 return `
                     <button type="button" onclick="selectDatePreset('${p.id}')"
-                        class="px-3 py-1.5 rounded-xl text-left text-xs font-semibold flex items-center gap-2.5 transition shrink-0 cursor-pointer ${
+                        class="px-3 py-1.5 rounded-xl text-left text-xs font-semibold flex items-center gap-2 transition shrink-0 cursor-pointer ${
                             isActive
                             ? 'mac-pill-active text-blue-600 dark:text-blue-300 font-extrabold animate-pill-tap'
                             : 'text-theme-secondary hover:text-theme-primary hover:bg-white/40 dark:hover:bg-white/5'
@@ -1668,8 +1704,59 @@
         }
 
         // =========================================================================
-        // 4. ARSIP DATA PER TANGGAL (REKAM / IMPORT / BACKUP)
+        // 4. AUTO-LOAD EXCEL DARI GITHUB + ARSIP DATA PER TANGGAL
         // =========================================================================
+        function parseExcelRowsToLocations(jsonRows) {
+            const parsedLocs = [];
+            jsonRows.forEach((row, idx) => {
+                const nama = row["Nama Titik / Cabang"] || row["Nama Cabang"] || row["Cabang"] || row["Nama"];
+                if (!nama || String(nama).toUpperCase().includes("RATA-RATA")) return;
+
+                const ratingVal = parseFloat(row["Rating Terkini"] ?? row["Rating Baru"] ?? row["Rating"] ?? 0) || 0;
+                const reviewsVal = parseInt(row["Jumlah Ulasan Terkini"] ?? row["Ulasan Terkini"] ?? row["Jumlah Ulasan"] ?? row["Ulasan"] ?? 0, 10) || 0;
+                const highlightVal = row["Highlight Ulasan"] || row["Highlight"] || "Review Komplain Terkait Kendala Kiriman";
+                const mapsRaw = row["Link Google Maps"] || row["Maps"] || "";
+
+                parsedLocs.push({
+                    id: idx + 1,
+                    name: String(nama).trim(),
+                    rating: ratingVal,
+                    reviews: reviewsVal,
+                    highlight: String(highlightVal).trim(),
+                    maps: (mapsRaw && mapsRaw !== "-") ? String(mapsRaw).trim() : ""
+                });
+            });
+            return parsedLocs;
+        }
+
+        async function autoLoadServerExcel() {
+            try {
+                const response = await fetch(`./Update_Maps_JNE_Bandung.xlsx?t=${Date.now()}`, { cache: 'no-store' });
+                if (!response.ok) return;
+
+                const arrayBuffer = await response.arrayBuffer();
+                const workbook = XLSX.read(new Uint8Array(arrayBuffer), { type: 'array' });
+                const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+                const jsonRows = XLSX.utils.sheet_to_json(worksheet);
+                const parsedLocs = parseExcelRowsToLocations(jsonRows);
+
+                if (parsedLocs.length > 0) {
+                    const todayIso = getTodayIsoString();
+                    dateArchives[todayIso] = {
+                        date: todayIso,
+                        note: "Auto-Sync Excel Terbaru",
+                        locations: parsedLocs
+                    };
+                    saveToStorage();
+                    syncLocationsFromSelectedDates();
+                    renderTable();
+                    updateDashboardMetrics();
+                }
+            } catch (err) {
+                // Tetap berjalan normal menggunakan data arsip lokal jika dibuka offline
+            }
+        }
+
         function persistActiveEditsToCurrentArchive() {
             const resolved = resolveSnapshotForDate(selectedEndDate);
             const targetKey = resolved ? resolved.matchedDate : selectedEndDate;
@@ -1742,20 +1829,7 @@
                     const workbook = XLSX.read(data, { type: 'array' });
                     const worksheet = workbook.Sheets[workbook.SheetNames[0]];
                     const jsonRows = XLSX.utils.sheet_to_json(worksheet);
-
-                    const parsedLocs = [];
-                    jsonRows.forEach((row, idx) => {
-                        const nama = row["Nama Titik / Cabang"];
-                        if (!nama || nama === "RATA-RATA / TOTAL") return;
-                        parsedLocs.push({
-                            id: idx + 1,
-                            name: String(nama).trim(),
-                            rating: parseFloat(row["Rating Terkini"]) || parseFloat(row["Rating"]) || 0,
-                            reviews: parseInt(row["Jumlah Ulasan Terkini"] ?? row["Jumlah Ulasan"], 10) || 0,
-                            highlight: row["Highlight Ulasan"] || "Review Komplain Terkait Kendala Kiriman",
-                            maps: (row["Link Google Maps"] && row["Link Google Maps"] !== "-") ? row["Link Google Maps"] : ""
-                        });
-                    });
+                    const parsedLocs = parseExcelRowsToLocations(jsonRows);
 
                     if (parsedLocs.length > 0) {
                         dateArchives[targetDate] = { date: targetDate, note: `Import Excel (${file.name.slice(0, 18)})`, locations: parsedLocs };
@@ -1876,8 +1950,8 @@
             const tabReviews = document.getElementById('nav-tab-reviews');
             const tabInput = document.getElementById('nav-tab-input');
 
-            const activeCls = 'px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold mac-pill-active transition flex items-center gap-1.5 shrink-0 animate-pill-tap';
-            const inactiveCls = 'px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold text-theme-secondary hover:text-theme-primary transition flex items-center gap-1.5 shrink-0';
+            const activeCls = 'flex-1 sm:flex-initial justify-center px-2.5 sm:px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold mac-pill-active transition flex items-center gap-1.5 shrink-0 animate-pill-tap';
+            const inactiveCls = 'flex-1 sm:flex-initial justify-center px-2.5 sm:px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold text-theme-secondary hover:text-theme-primary transition flex items-center gap-1.5 shrink-0';
 
             dashView.classList.add('hidden');
             reviewsView.classList.add('hidden');
@@ -1996,9 +2070,6 @@
             applyThemeUI(savedTheme);
 
             const savedArchives = localStorage.getItem(STORAGE_PREFIX + 'archives');
-            const savedStart = localStorage.getItem(STORAGE_PREFIX + 'start_date');
-            const savedEnd = localStorage.getItem(STORAGE_PREFIX + 'end_date');
-            const savedPreset = localStorage.getItem(STORAGE_PREFIX + 'preset_id');
             const savedTarget = localStorage.getItem(STORAGE_PREFIX + 'target');
             const savedCustomLogo = localStorage.getItem(STORAGE_PREFIX + 'logo');
 
@@ -2011,9 +2082,13 @@
             }
 
             dateArchives = savedArchives ? JSON.parse(savedArchives) : buildInitialArchives();
-            selectedStartDate = savedStart || DEFAULT_BASE_DATE;
-            selectedEndDate = savedEnd || DEFAULT_CURR_DATE;
-            activePresetId = savedPreset || '7d';
+            ensureTodayArchiveExists();
+
+            // Saat pertama kali dibuka, otomatis pakai rentang terkini (7 hari terakhir s/d hari ini)
+            activePresetId = '7d';
+            const initialRange = computePresetRange('7d');
+            selectedStartDate = initialRange.start;
+            selectedEndDate = initialRange.end;
 
             if (savedTarget) {
                 targetRating = parseFloat(savedTarget);
@@ -2025,6 +2100,9 @@
             renderTable();
             updateDashboardMetrics();
             updateReviewsView();
+
+            // Tarik otomatis data terbaru dari Update_Maps_JNE_Bandung.xlsx di GitHub
+            autoLoadServerExcel();
         }
 
         function saveToStorage() {
@@ -2124,17 +2202,17 @@
             barEl.style.width = `${Math.min(100, metrics.kpiPercentage)}%`;
 
             if (metrics.kpiPercentage >= 100) {
-                kpiEl.className = 'text-3xl font-extrabold text-emerald-500';
+                kpiEl.className = 'text-2xl sm:text-3xl font-extrabold text-emerald-500';
                 barEl.className = 'bg-emerald-500 h-2 rounded-full transition-all duration-500';
                 statusTextEl.textContent = 'Target KPI Tercapai (100%+)';
                 statusTextEl.className = 'font-bold text-emerald-600 dark:text-emerald-300';
             } else if (metrics.kpiPercentage >= 75) {
-                kpiEl.className = 'text-3xl font-extrabold text-amber-500';
+                kpiEl.className = 'text-2xl sm:text-3xl font-extrabold text-amber-500';
                 barEl.className = 'bg-amber-500 h-2 rounded-full transition-all duration-500';
                 statusTextEl.textContent = 'Mendekati Target (75-99%)';
                 statusTextEl.className = 'font-bold text-amber-600 dark:text-amber-300';
             } else {
-                kpiEl.className = 'text-3xl font-extrabold text-rose-500';
+                kpiEl.className = 'text-2xl sm:text-3xl font-extrabold text-rose-500';
                 barEl.className = 'bg-rose-500 h-2 rounded-full transition-all duration-500';
                 statusTextEl.textContent = 'Perlu Peningkatan (< 75%)';
                 statusTextEl.className = 'font-bold text-rose-600 dark:text-rose-300';
@@ -2155,10 +2233,10 @@
             const roadmapBadge = document.getElementById('target-roadmap-badge');
             if (metrics.kpiPercentage >= 100) {
                 roadmapBadge.textContent = 'Target KPI 100% Sudah Tercapai!';
-                roadmapBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-400/35';
+                roadmapBadge.className = 'text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-400/35';
             } else {
                 roadmapBadge.textContent = `Kurang ${(100 - metrics.kpiPercentage).toFixed(2)}% menuju KPI 100%`;
-                roadmapBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-400/35';
+                roadmapBadge.className = 'text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-400/35';
             }
 
             document.getElementById('sim-avg-deficit').textContent = `+${metrics.avgRatingDeficit.toFixed(2)}`;
@@ -2226,7 +2304,7 @@
 
             const revGapEl = document.getElementById('rev-kpi-gap');
             revGapEl.textContent = `${metrics.gapReviews >= 0 ? '+' : ''}${metrics.gapReviews.toLocaleString('id-ID')}`;
-            revGapEl.className = metrics.gapReviews >= 0 ? 'text-3xl font-extrabold text-emerald-500' : 'text-3xl font-extrabold text-rose-500';
+            revGapEl.className = metrics.gapReviews >= 0 ? 'text-2xl sm:text-3xl font-extrabold text-emerald-500' : 'text-2xl sm:text-3xl font-extrabold text-rose-500';
 
             const revPctEl = document.getElementById('rev-kpi-pct');
             revPctEl.textContent = `${growthPct >= 0 ? '+' : ''}${growthPct.toFixed(2)}%`;
@@ -2428,14 +2506,27 @@
             });
         }
 
+        // Tren Historis Pencapaian KPI (%) otomatis berujung pada tanggal hari ini
         function renderTrendChart() {
             const ctx = document.getElementById('trendKpiChart').getContext('2d');
             const tokens = getChartThemeTokens();
-            const archivePoints = Object.keys(dateArchives).sort().map(dt => {
+            const todayIso = getTodayIsoString();
+
+            const archiveKeys = Object.keys(dateArchives).sort().filter(dt => dt <= todayIso);
+            const archivePoints = archiveKeys.map(dt => {
                 const locs = dateArchives[dt].locations || [];
                 const avg = locs.reduce((s, l) => s + Number(l.rating), 0) / (locs.length || 1);
                 return { label: formatIndoDate(dt, true), kpi: Number(((avg / targetRating) * 100).toFixed(2)) };
             });
+
+            // Jika hari ini belum masuk di archiveKeys, tambahkan dari metrics terkini
+            if (!archiveKeys.includes(todayIso)) {
+                const currentMetrics = calculateMetrics();
+                archivePoints.push({
+                    label: formatIndoDate(todayIso, true),
+                    kpi: Number(currentMetrics.kpiPercentage.toFixed(2))
+                });
+            }
 
             const combined = [...BASE_2026_TREND, ...archivePoints];
             const labels = combined.map(t => t.label);
@@ -2476,6 +2567,7 @@
         function renderHighlightChart() {
             const ctx = document.getElementById('highlightCategoryChart').getContext('2d');
             const tokens = getChartThemeTokens();
+            const isMobile = window.innerWidth < 640;
             const categories = { 'Kendala Kiriman': 0, 'Kiriman Belum Terkirim': 0, 'Kendala Kurir': 0, 'Kendala Pelayanan': 0, 'Layanan & Fasilitas Baik': 0 };
 
             locationsData.forEach(loc => {
@@ -2497,7 +2589,10 @@
                 options: {
                     responsive: true, maintainAspectRatio: false, cutout: '60%',
                     plugins: {
-                        legend: { position: 'right', labels: { boxWidth: 12, padding: 10, font: { size: 11, weight: '600', family: 'Inter' }, color: tokens.tickColor } },
+                        legend: {
+                            position: isMobile ? 'bottom' : 'right',
+                            labels: { boxWidth: 10, padding: isMobile ? 8 : 10, font: { size: 10, weight: '600', family: 'Inter' }, color: tokens.tickColor }
+                        },
                         datalabels: { color: '#FFFFFF', font: { weight: 'bold', size: 11, family: 'Inter' }, formatter: (value) => value > 0 ? value : '' }
                     }
                 }
@@ -2594,17 +2689,20 @@
         }
 
         function confirmResetDefault() {
-            openConfirmModal('Reset Arsip ke Data Awal?', 'Seluruh arsip tanggal akan dikembalikan ke 2 titik awal (17 Nov 2026 & 24 Nov 2026).', () => {
+            openConfirmModal('Reset Arsip ke Data Awal?', 'Seluruh arsip tanggal akan dikembalikan ke data awal & hari ini.', () => {
                 dateArchives = buildInitialArchives();
-                selectedStartDate = DEFAULT_BASE_DATE;
-                selectedEndDate = DEFAULT_CURR_DATE;
+                ensureTodayArchiveExists();
                 activePresetId = '7d';
+                const rng = computePresetRange('7d');
+                selectedStartDate = rng.start;
+                selectedEndDate = rng.end;
                 targetRating = 3.5;
                 document.getElementById('target-rating-input').value = '3.5';
                 saveToStorage();
                 syncLocationsFromSelectedDates();
                 renderTable();
                 updateDashboardMetrics();
+                autoLoadServerExcel();
                 showToast('Arsip dikembalikan ke data awal.', 'info');
             });
         }
@@ -2653,18 +2751,7 @@
                 try {
                     const workbook = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
                     const jsonRows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
-                    const importedLocs = [];
-                    jsonRows.forEach((row, idx) => {
-                        const nama = row["Nama Titik / Cabang"];
-                        if (!nama || nama === "RATA-RATA / TOTAL") return;
-                        importedLocs.push({
-                            id: idx + 1, name: String(nama).trim(),
-                            rating: parseFloat(row["Rating Terkini"]) || 0,
-                            reviews: parseInt(row["Jumlah Ulasan Terkini"], 10) || 0,
-                            highlight: row["Highlight Ulasan"] || "Review Komplain Terkait Kendala Kiriman",
-                            maps: (row["Link Google Maps"] && row["Link Google Maps"] !== "-") ? row["Link Google Maps"] : ""
-                        });
-                    });
+                    const importedLocs = parseExcelRowsToLocations(jsonRows);
 
                     if (importedLocs.length > 0) {
                         const todayStr = getTodayIsoString();
